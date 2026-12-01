@@ -16,7 +16,7 @@ All themes are distributed under the **MIT** license and crafted for **Domain-Sy
 
 | Theme / Slug | GitHub Repository | Author | Version | Style & Purpose |
 | :--- | :--- | :---: | :---: | :--- |
-| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.0` | High-conversion storefront inspired by AliExpress and *Arabian Nights* (Magic Lamp, Daily Wishes, Global Search) tailored for Dropshipping. |
+| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.2` | High-conversion storefront inspired by AliExpress and *Arabian Nights* (Magic Lamp, Daily Wishes, Global Search) tailored for Dropshipping. |
 
 ---
 

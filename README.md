@@ -16,7 +16,7 @@ Todos os temas deste ecossistema são distribuídos sob a licença **MIT** e des
 
 | Tema / Slug | Repositório no GitHub | Autor | Versão | Estilo & Propósito |
 | :--- | :--- | :---: | :---: | :--- |
-| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.0` | Vitrine de alta conversão inspirada no AliExpress e *Mil e Uma Noites* (Lâmpada Mágica, Desejos do Dia, Busca Global) focada em Dropshipping. |
+| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.2` | Vitrine de alta conversão inspirada no AliExpress e *Mil e Uma Noites* (Lâmpada Mágica, Desejos do Dia, Busca Global) focada em Dropshipping. |
 
 ---
 
