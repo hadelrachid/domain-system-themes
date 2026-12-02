@@ -98,16 +98,29 @@ foreach ($entries as $entry) {
     file_put_contents($distDir . '/' . $entry . '.sha256', $sha256);
     $sizeBytes = filesize($zipPath);
 
-    $catalog['themes'][$entry] = [
+    $themeEntry = [
         'name' => $name,
         'title' => $title,
         'version' => $version,
         'author' => $author,
         'description' => $description,
-        'download_url' => "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/{$zipName}",
+        'download_url' => !empty($meta['repository'])
+            ? rtrim((string)$meta['repository'], '/') . "/releases/latest/download/{$zipName}"
+            : "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/{$zipName}",
         'sha256' => $sha256,
-        'size_bytes' => $sizeBytes
+        'size_bytes' => $sizeBytes,
     ];
+
+    foreach (['repository', 'preview_image', 'category'] as $optField) {
+        if (!empty($meta[$optField]) && is_string($meta[$optField])) {
+            $themeEntry[$optField] = $meta[$optField];
+        }
+    }
+    if (!empty($meta['tags']) && is_array($meta['tags'])) {
+        $themeEntry['tags'] = array_values($meta['tags']);
+    }
+
+    $catalog['themes'][$entry] = $themeEntry;
 
     $sizeKb = number_format($sizeBytes / 1024, 1);
     echo "✅ Tema '{$name}' v{$version} empacotado: {$zipName} ({$sizeKb} KB)\n";
