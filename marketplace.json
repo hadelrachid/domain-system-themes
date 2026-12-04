@@ -1,17 +1,17 @@
 {
-    "updated_at": "2026-12-01T19:28:00-03:00",
+    "updated_at": "2026-12-04T18:25:00-03:00",
     "repository": "https://github.com/hadelrachid/domain-system-themes",
     "themes": {
         "rachidd_store": {
             "name": "rachidd_store",
-            "title": "RachidD Store - Marketplace Dropshipping Global",
-            "version": "1.0.2",
+            "title": "RachidD Store - Curadoria Inteligente & Ofertas",
+            "version": "1.0.9",
             "author": "Rachid",
-            "description": "Tema Oficial RachidD.com estilo AliExpress / Marketplace das Mil e Uma Noites (Lâmpada de Aladim, Desejos do Dia, Busca Global e vitrine de alta conversão).",
+            "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
             "repository": "https://github.com/hadelrachid/rachidd_store",
             "download_url": "https://github.com/hadelrachid/rachidd_store/releases/latest/download/rachidd_store.zip",
-            "sha256": "c3ed07781ee05df6fe36da60961cd661a71510ca0a5b9bdc1840e2bc531e8830",
-            "size_bytes": 2104080
+            "sha256": "618df7556296dd723cdc9509620beae988d87ac1858448dfa3ce9f37c873eebc",
+            "size_bytes": 2106414
         }
     }
 }
