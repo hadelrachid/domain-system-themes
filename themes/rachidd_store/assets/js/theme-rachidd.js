@@ -30,36 +30,62 @@
     var btnClose = document.getElementById('btnCloseCatDrawer');
     var overlay = document.getElementById('catDrawerOverlay');
     var panel = document.getElementById('catDrawerPanel');
+    var lastDrawerTrigger = null;
 
-    function openDrawer() {
-        if (overlay && panel) {
-            overlay.classList.add('active');
-            panel.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            if (btnToggle) btnToggle.setAttribute('aria-expanded', 'true');
-            if (btnMobileToggle) btnMobileToggle.setAttribute('aria-expanded', 'true');
+    if (panel) {
+        panel.setAttribute('inert', '');
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-modal', 'true');
+    }
+    if (btnToggle) {
+        btnToggle.setAttribute('aria-controls', 'catDrawerPanel');
+        btnToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (btnMobileToggle) {
+        btnMobileToggle.setAttribute('aria-controls', 'catDrawerPanel');
+        btnMobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function openDrawer(triggerEl) {
+        if (!overlay || !panel) return;
+        lastDrawerTrigger = (triggerEl && triggerEl.nodeType === 1) ? triggerEl : document.activeElement;
+        overlay.classList.add('active');
+        panel.classList.add('active');
+        panel.removeAttribute('inert');
+        document.body.style.overflow = 'hidden';
+        if (btnToggle) btnToggle.setAttribute('aria-expanded', 'true');
+        if (btnMobileToggle) btnMobileToggle.setAttribute('aria-expanded', 'true');
+        var firstFocusable = panel.querySelector('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (firstFocusable && typeof firstFocusable.focus === 'function') {
+            firstFocusable.focus();
         }
     }
 
-    function closeDrawer() {
-        if (overlay && panel) {
-            overlay.classList.remove('active');
-            panel.classList.remove('active');
-            document.body.style.overflow = '';
-            if (btnToggle) btnToggle.setAttribute('aria-expanded', 'false');
-            if (btnMobileToggle) btnMobileToggle.setAttribute('aria-expanded', 'false');
+    function closeDrawer(restoreFocus) {
+        if (!overlay || !panel) return;
+        var wasActive = panel.classList.contains('active');
+        overlay.classList.remove('active');
+        panel.classList.remove('active');
+        panel.setAttribute('inert', '');
+        document.body.style.overflow = '';
+        if (btnToggle) btnToggle.setAttribute('aria-expanded', 'false');
+        if (btnMobileToggle) btnMobileToggle.setAttribute('aria-expanded', 'false');
+        if (wasActive && restoreFocus !== false && lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+            lastDrawerTrigger.focus();
         }
     }
 
-    window.closeCatDrawer = closeDrawer;
+    window.closeCatDrawer = function() { closeDrawer(false); };
 
-    if (btnToggle) btnToggle.addEventListener('click', openDrawer);
-    if (btnMobileToggle) btnMobileToggle.addEventListener('click', openDrawer);
-    if (btnClose) btnClose.addEventListener('click', closeDrawer);
-    if (overlay) overlay.addEventListener('click', closeDrawer);
+    if (btnToggle) btnToggle.addEventListener('click', function() { openDrawer(btnToggle); });
+    if (btnMobileToggle) btnMobileToggle.addEventListener('click', function() { openDrawer(btnMobileToggle); });
+    if (btnClose) btnClose.addEventListener('click', function() { closeDrawer(true); });
+    if (overlay) overlay.addEventListener('click', function() { closeDrawer(true); });
 
     window.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeDrawer();
+        if (e.key === 'Escape' && panel && panel.classList.contains('active')) {
+            closeDrawer(true);
+        }
     });
 
     /* ==========================================================================
@@ -273,9 +299,13 @@
                     if (intervalId === null) {
                         intervalId = setInterval(update, 1000);
                     }
+                } else {
+                    if (singleElem) singleElem.textContent = 'Atualizando...';
                 }
             })
-            .catch(function() {});
+            .catch(function() {
+                if (singleElem && remSeconds <= 0) singleElem.textContent = 'Atualizando...';
+            });
         }
 
         function update() {
