@@ -59,6 +59,9 @@ $baseUrl = isset($baseUrl) && is_string($baseUrl)
                     Ambiente criptografado com certificados de segurança de nível bancário:
                 </p>
                 <div class="footer-payment-badges" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px;">
+                    <span class="footer-payment-logo-card" title="PIX Brasil (Aprovação Instantânea)">
+                        <img src="<?= $baseUrl ?>/assets/img/payments/pix.png" alt="PIX Brasil" width="72" height="24" loading="lazy" decoding="async">
+                    </span>
                     <span class="footer-payment-logo-card" title="Mercado Pago">
                         <img src="<?= $baseUrl ?>/assets/img/payments/mercado-pago.png" alt="Mercado Pago" width="72" height="24" loading="lazy" decoding="async">
                     </span>
@@ -68,8 +71,7 @@ $baseUrl = isset($baseUrl) && is_string($baseUrl)
                     <span class="footer-payment-logo-card" title="Stripe">
                         <img src="<?= $baseUrl ?>/assets/img/payments/stripe.png" alt="Stripe" width="72" height="24" loading="lazy" decoding="async">
                     </span>
-                    <span style="background: rgba(92,214,125,0.12); border: 1px solid rgba(92,214,125,0.35); padding: 0 10px; height: 32px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #5cd67d; display: inline-flex; align-items: center; box-sizing: border-box;">PIX Instantâneo</span>
-                    <span style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0 10px; height: 32px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; box-sizing: border-box;">Cartões (12x)</span>
+                    <span style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0 10px; height: 32px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; box-sizing: border-box;">Crédito (12x) • Débito • Boleto</span>
                 </div>
                 <div style="font-size: 12px; color: #D4AF37;">
                     🛡️ Compra Protegida com Garantia de 7 Dias (CDC)
