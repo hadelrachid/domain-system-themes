@@ -44,10 +44,10 @@ $baseUrl = isset($baseUrl) && is_string($baseUrl)
             <div class="footer-col">
                 <h4 style="color: #fff; font-size: 15px; font-weight: 700; margin: 0 0 16px 0; text-transform: uppercase; letter-spacing: 0.5px;">Tendências Globais</h4>
                 <ul class="footer-links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
-                    <li><a href="<?= $baseUrl ?>/loja?cat=Smartwatches">Smartwatches &amp; Pulseiras</a></li>
-                    <li><a href="<?= $baseUrl ?>/loja?cat=Audio">Fones Bluetooth TWS</a></li>
-                    <li><a href="<?= $baseUrl ?>/loja?cat=Casa">Casa &amp; Organização Inteligente</a></li>
-                    <li><a href="<?= $baseUrl ?>/loja?cat=Celular">Acessórios para Celular</a></li>
+                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Relógios & Smartwatches') ?>">Relógios &amp; Smartwatches</a></li>
+                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Eletrônicos & Telefonia') ?>">Eletrônicos &amp; Telefonia</a></li>
+                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Casa, Iluminação & Eletro') ?>">Casa, Iluminação &amp; Eletro</a></li>
+                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Ferramentas & Utilidades') ?>">Ferramentas &amp; Utilidades</a></li>
                     <li><a href="<?= $baseUrl ?>/loja" class="footer-link-highlight">Ver Catálogo Completo ➔</a></li>
                 </ul>
             </div>

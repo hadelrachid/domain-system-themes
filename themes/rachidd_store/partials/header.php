@@ -31,6 +31,7 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
                 <span>🌐</span>
                 <span style="color: #fff; font-weight: 600;">BRL (R$)</span>
             </div>
+            <a href="<?= $baseUrl ?>/meus-pedidos" class="utility-link">Meus Pedidos</a>
             <a href="<?= $baseUrl ?>/rastrear" class="utility-link">Rastrear</a>
             <?php if ($headerIsAdmin): ?>
                 <a href="<?= $baseUrl ?>/admin/dropship" style="color: #D4AF37; text-decoration: none; font-weight: 600;">Seller</a>
@@ -64,11 +65,19 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
                     <span class="btn-label-text">Desejos do Dia</span>
                 </a>
                 <?php if ($customerLoggedId > 0): ?>
-                    <a href="<?= $baseUrl ?>/minha-conta" class="btn-desejos" title="Meus Pedidos e Reclamações">
+                    <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" class="btn-desejos" title="Meus Pedidos (Pendentes, Pagos e Cancelados)">
+                        <span>📦</span>
+                        <span class="btn-label-text">Meus Pedidos</span>
+                    </a>
+                    <a href="<?= $baseUrl ?>/minha-conta" class="btn-desejos" title="Minha Conta e Endereço">
                         <span>👤</span>
                         <span class="btn-label-text"><?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Conta', ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
                 <?php else: ?>
+                    <a href="<?= $baseUrl ?>/meus-pedidos" class="btn-desejos" title="Acompanhar Meus Pedidos">
+                        <span>📦</span>
+                        <span class="btn-label-text">Meus Pedidos</span>
+                    </a>
                     <a href="<?= $baseUrl ?>/cadastro" class="btn-desejos" title="Criar Conta Grátis">
                         <span>👤</span>
                         <span class="btn-label-text">Cadastrar</span>
@@ -157,6 +166,7 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
         <div class="drawer-account-grid">
             <a href="<?= $baseUrl ?>/loja" class="drawer-action-btn primary">🛍️ Ver Loja Oficial</a>
             <a href="<?= $baseUrl ?>/carrinho" class="drawer-action-btn">🛒 Meu Carrinho <span id="drawerCartBadge" class="header-cart-badge" style="display: none; margin-left: 4px;">0</span></a>
+            <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" class="drawer-action-btn">📦 Meus Pedidos</a>
             <?php if ($customerLoggedId > 0): ?>
                 <a href="<?= $baseUrl ?>/minha-conta" class="drawer-action-btn">👤 <?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Minha Conta', ENT_QUOTES, 'UTF-8') ?></a>
                 <form method="POST" action="<?= $baseUrl ?>/sair" class="drawer-logout-form">
