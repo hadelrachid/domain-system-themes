@@ -78,6 +78,11 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
                         <span class="btn-label-text">Acessar</span>
                     </a>
                 <?php endif; ?>
+                <a href="<?= $baseUrl ?>/carrinho" class="btn-desejos" title="Meu Carrinho de Compras" style="position: relative;">
+                    <span>🛒</span>
+                    <span class="btn-label-text">Carrinho</span>
+                    <span id="headerCartBadge" class="header-cart-badge" style="display: none;">0</span>
+                </a>
                 <a href="<?= $baseUrl ?>/loja" class="btn-loja">
                     <span>🛍️</span>
                     <span class="btn-label-text">Ver Loja</span>
@@ -111,16 +116,20 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
                 <span style="font-size: 11px; opacity: 0.8;">▾</span>
             </button>
 
-            <!-- Quick Chips Rápidos para Desktop / Tablet -->
-            <div class="header-quick-chips">
-                <a href="<?= $baseUrl ?>/loja" class="<?= (empty($currentCat) && empty($currentSort)) ? 'active' : '' ?>">🔥 Super Ofertas</a>
-                <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Eletrônicos & Telefonia') ?>" class="<?= (stripos($currentCat, 'eletrônic') !== false || stripos($currentCat, 'telefonia') !== false || stripos($currentCat, 'tecnologia') !== false) ? 'active' : '' ?>">Eletrônicos & Telefonia</a>
-                <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Relógios & Smartwatches') ?>" class="<?= (stripos($currentCat, 'relógio') !== false || stripos($currentCat, 'relogio') !== false || stripos($currentCat, 'smartwatch') !== false) ? 'active' : '' ?>">Relógios & Smartwatches</a>
-                <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Casa, Iluminação & Eletro') ?>" class="<?= (stripos($currentCat, 'casa') !== false || stripos($currentCat, 'iluminação') !== false || stripos($currentCat, 'eletro') !== false) ? 'active' : '' ?>">Casa, Iluminação & Eletro</a>
-                <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Ferramentas & Utilidades') ?>" class="<?= (stripos($currentCat, 'ferramenta') !== false || stripos($currentCat, 'utilidade') !== false) ? 'active' : '' ?>">Ferramentas & Utilidades</a>
-                <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Beleza, Saúde & Maquiagem') ?>" class="<?= (stripos($currentCat, 'beleza') !== false || stripos($currentCat, 'saúde') !== false || stripos($currentCat, 'maquiagem') !== false) ? 'active' : '' ?>">Beleza & Saúde</a>
-                <a href="<?= $baseUrl ?>/loja?cat=Pet+Shop" class="<?= (stripos($currentCat, 'pet') !== false) ? 'active' : '' ?>">Pet Shop</a>
-                <a href="<?= $baseUrl ?>/loja?sort=sales" class="<?= ($currentSort === 'sales') ? 'active' : '' ?>">🏆 Mais Vendidos</a>
+            <!-- Quick Chips Rápidos com Botões Deslizantes (Esquerda / Direita) -->
+            <div class="header-chips-carousel">
+                <button type="button" id="btnChipsScrollLeft" class="chips-nav-btn" aria-label="Deslizar categorias para a esquerda" title="Anterior">‹</button>
+                <div class="header-quick-chips" id="headerQuickChipsTrack">
+                    <a href="<?= $baseUrl ?>/loja" class="<?= (empty($currentCat) && empty($currentSort)) ? 'active' : '' ?>">🔥 Super Ofertas</a>
+                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Eletrônicos & Telefonia') ?>" class="<?= (stripos($currentCat, 'eletrônic') !== false || stripos($currentCat, 'telefonia') !== false || stripos($currentCat, 'tecnologia') !== false) ? 'active' : '' ?>">Eletrônicos & Telefonia</a>
+                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Relógios & Smartwatches') ?>" class="<?= (stripos($currentCat, 'relógio') !== false || stripos($currentCat, 'relogio') !== false || stripos($currentCat, 'smartwatch') !== false) ? 'active' : '' ?>">Relógios & Smartwatches</a>
+                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Casa, Iluminação & Eletro') ?>" class="<?= (stripos($currentCat, 'casa') !== false || stripos($currentCat, 'iluminação') !== false || stripos($currentCat, 'eletro') !== false) ? 'active' : '' ?>">Casa, Iluminação & Eletro</a>
+                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Ferramentas & Utilidades') ?>" class="<?= (stripos($currentCat, 'ferramenta') !== false || stripos($currentCat, 'utilidade') !== false) ? 'active' : '' ?>">Ferramentas & Utilidades</a>
+                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Beleza, Saúde & Maquiagem') ?>" class="<?= (stripos($currentCat, 'beleza') !== false || stripos($currentCat, 'saúde') !== false || stripos($currentCat, 'maquiagem') !== false) ? 'active' : '' ?>">Beleza & Saúde</a>
+                    <a href="<?= $baseUrl ?>/loja?cat=Pet+Shop" class="<?= (stripos($currentCat, 'pet') !== false) ? 'active' : '' ?>">Pet Shop</a>
+                    <a href="<?= $baseUrl ?>/loja?sort=sales" class="<?= ($currentSort === 'sales') ? 'active' : '' ?>">🏆 Mais Vendidos</a>
+                </div>
+                <button type="button" id="btnChipsScrollRight" class="chips-nav-btn" aria-label="Deslizar categorias para a direita" title="Próximo">›</button>
             </div>
         </div>
     </div>
@@ -147,6 +156,7 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
         </div>
         <div class="drawer-account-grid">
             <a href="<?= $baseUrl ?>/loja" class="drawer-action-btn primary">🛍️ Ver Loja Oficial</a>
+            <a href="<?= $baseUrl ?>/carrinho" class="drawer-action-btn">🛒 Meu Carrinho <span id="drawerCartBadge" class="header-cart-badge" style="display: none; margin-left: 4px;">0</span></a>
             <?php if ($customerLoggedId > 0): ?>
                 <a href="<?= $baseUrl ?>/minha-conta" class="drawer-action-btn">👤 <?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Minha Conta', ENT_QUOTES, 'UTF-8') ?></a>
                 <form method="POST" action="<?= $baseUrl ?>/sair" class="drawer-logout-form">

@@ -304,6 +304,58 @@ body::before {
     line-height: 1;
 }
 
+.header-chips-carousel {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chips-nav-btn {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(15, 23, 42, 0.9);
+    color: #F0D060;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.chips-nav-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #F0D060 0%, #D4AF37 100%);
+    color: #0b0f17;
+    border-color: #F0D060;
+}
+
+.chips-nav-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.header-cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #F0D060;
+    color: #0b0f17;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
 .header-quick-chips {
     flex: 1 1 auto;
     min-width: 0;
@@ -312,9 +364,10 @@ body::before {
     gap: 6px;
     flex-wrap: nowrap;
     overflow-x: auto;
+    scroll-behavior: smooth;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: 2px 0;
+    padding: 2px 4px;
 }
 
 .header-quick-chips::-webkit-scrollbar {
@@ -709,6 +762,7 @@ body::before {
 }
 
 @media (max-width: 768px) {
+    .header-chips-carousel,
     .header-quick-chips {
         display: none !important;
     }
