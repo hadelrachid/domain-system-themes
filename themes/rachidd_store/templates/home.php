@@ -201,8 +201,8 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag): s
 
     <div class="container" style="position: relative; z-index: 2;">
         <!-- Lâmpada Mágica Flutuante com Fumaça Mística -->
-        <div class="hero-lamp-wrap" style="margin-bottom: 20px; display: inline-block; filter: drop-shadow(0 0 24px rgba(212,175,55,0.6)); animation: floatLamp 3s ease-in-out infinite;">
-            <img src="<?= $baseUrl ?>/assets/img/site-home/logo-lampada.svg" alt="Lâmpada Mágica de Aladim RachidD" width="120" height="100" fetchpriority="high" style="height: 100px; width: auto; display: block;">
+        <div class="hero-lamp-wrap" style="width: 100px; height: 100px; margin: 0 auto 20px auto; display: inline-block; filter: drop-shadow(0 0 24px rgba(212,175,55,0.6)); animation: floatLamp 3s ease-in-out infinite;">
+            <img src="<?= $baseUrl ?>/assets/img/site-home/logo-lampada.svg" alt="Lâmpada Mágica de Aladim RachidD" width="100" height="100" fetchpriority="high" decoding="async" style="width: 100px; height: 100px; aspect-ratio: 1 / 1; display: block;">
         </div>
 
         <div style="display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.35); padding: 6px 18px; border-radius: 50px; margin-bottom: 18px;">

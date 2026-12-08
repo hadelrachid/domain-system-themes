@@ -91,7 +91,7 @@ $seo->enqueueCss($themeDir . '/assets/css/hero-stars.css')
     ->enqueueCss($themeDir . '/assets/css/theme-rachidd.css')
     ->enqueueJs($themeDir . '/assets/js/theme-rachidd.js');
 
-$googleFontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@600;700&display=swap';
+$googleFontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@600;700&display=optional';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
