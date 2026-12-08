@@ -33,3 +33,14 @@ jobs:
             dist/*.sha256
             marketplace.json
           generate_release_notes: true
+
+      - name: Atualizar marketplace.json na branch main
+        run: |
+          cp -f marketplace.json /tmp/marketplace.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout main
+          cp -f /tmp/marketplace.json marketplace.json
+          git add marketplace.json
+          git diff --cached --quiet || (git commit -m "chore(release): update marketplace.json [skip ci]" && git push origin main)
