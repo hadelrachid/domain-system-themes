@@ -1,4 +1,4 @@
-# RachidD Store - Tema Oficial de Dropshipping & Marketplace 🧞‍♂️✨
+# RachidD Store (`v1.0.18`) - Tema Oficial de Dropshipping & Marketplace 🧞‍♂️✨
 
 > Tema oficial para o ecossistema **[Domain-System OS (CockPit)](https://github.com/hadelrachid/domain-system)**.
 
@@ -6,7 +6,7 @@ O **RachidD Store** é um tema de altíssima conversão desenvolvido sob medida 
 - **Lâmpada Mágica de Aladim:** Destaques e ofertas dinâmicas no hero banner.
 - **Desejos do Dia:** Vitrine interativa de produtos com maior tração e interesse.
 - **Busca Global Integrada:** Barra de pesquisa rápida para catálogo de produtos importados.
-- **Design Responsivo e Veloz:** Otimizado para dispositivos móveis com zero dependências externas pesadas.
+- **Design Responsivo e Veloz (PageSpeed 100/100/100/100 + 2/2 no Mobile):** Otimizado com zero CLS no celular (`font-display: optional`, dimensões explícitas `1:1` no hero/topo/rodapé), suporte nativo a selos promocionais "De / Por" (`-X% OFF`) e zero dependências externas pesadas.
 
 ---
 
