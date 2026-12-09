@@ -40,14 +40,38 @@ $baseUrl = isset($baseUrl) && is_string($baseUrl)
                 </ul>
             </div>
 
-            <!-- Col 3: Categorias em Alta -->
+            <!-- Col 3: Categorias em Alta (acompanha departamentos habilitados no DomainDrop) -->
+            <?php
+            $footerDepartments = [];
+            if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService::class)) {
+                try {
+                    $footerDepartments = array_slice(
+                        (new \DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService())->getVisibleDepartments(),
+                        0,
+                        4
+                    );
+                } catch (\Throwable $e) {
+                    $footerDepartments = [];
+                }
+            }
+            if ($footerDepartments === []) {
+                $footerDepartments = [
+                    ['name' => 'Relógios & Smartwatches'],
+                    ['name' => 'Eletrônicos & Telefonia'],
+                    ['name' => 'Casa, Iluminação & Eletro'],
+                    ['name' => 'Ferramentas & Utilidades'],
+                ];
+            }
+            ?>
             <div class="footer-col">
                 <h4 style="color: #fff; font-size: 15px; font-weight: 700; margin: 0 0 16px 0; text-transform: uppercase; letter-spacing: 0.5px;">Tendências Globais</h4>
                 <ul class="footer-links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
-                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Relógios & Smartwatches') ?>">Relógios &amp; Smartwatches</a></li>
-                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Eletrônicos & Telefonia') ?>">Eletrônicos &amp; Telefonia</a></li>
-                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Casa, Iluminação & Eletro') ?>">Casa, Iluminação &amp; Eletro</a></li>
-                    <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Ferramentas & Utilidades') ?>">Ferramentas &amp; Utilidades</a></li>
+                    <?php foreach ($footerDepartments as $fDept):
+                        $fName = (string)($fDept['name'] ?? '');
+                        if ($fName === '') continue;
+                    ?>
+                        <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode($fName) ?>"><?= htmlspecialchars($fName, ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <?php endforeach; ?>
                     <li><a href="<?= $baseUrl ?>/loja" class="footer-link-highlight">Ver Catálogo Completo ➔</a></li>
                 </ul>
             </div>

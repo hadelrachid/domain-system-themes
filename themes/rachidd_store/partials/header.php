@@ -17,6 +17,33 @@ $customerLoggedId = (int)($layoutData['customer_id'] ?? 0);
 $customerLoggedName = (string)($layoutData['customer_name'] ?? '');
 $headerCsrfToken = (string)($layoutData['csrf_token'] ?? '');
 $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
+
+$defaultDepartments = [
+    ['code' => 'tech', 'name' => 'Eletrônicos & Telefonia', 'icon' => '📱'],
+    ['code' => 'smartwatch', 'name' => 'Relógios & Smartwatches', 'icon' => '⌚'],
+    ['code' => 'home', 'name' => 'Casa, Iluminação & Eletro', 'icon' => '🏠'],
+    ['code' => 'tools', 'name' => 'Ferramentas & Utilidades', 'icon' => '🛠️'],
+    ['code' => 'beauty', 'name' => 'Beleza, Saúde & Maquiagem', 'icon' => '✨'],
+    ['code' => 'pets', 'name' => 'Pet Shop', 'icon' => '🐾'],
+    ['code' => 'auto', 'name' => 'Peças & Acessórios Automotivos', 'icon' => '🚗'],
+    ['code' => 'fashion', 'name' => 'Roupas, Bolsas & Calçados', 'icon' => '👗'],
+    ['code' => 'fitness', 'name' => 'Moda Fitness, Leggings & Academia', 'icon' => '🏃‍♀️'],
+    ['code' => 'lingerie', 'name' => 'Roupa Íntima & Pijamas', 'icon' => '👙'],
+];
+
+$visibleDepartments = null;
+if (isset($layoutData['visible_departments']) && is_array($layoutData['visible_departments']) && $layoutData['visible_departments'] !== []) {
+    $visibleDepartments = $layoutData['visible_departments'];
+} elseif (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService::class)) {
+    try {
+        $visibleDepartments = (new \DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService())->getVisibleDepartments();
+    } catch (\Throwable $e) {
+        $visibleDepartments = null;
+    }
+}
+if (!is_array($visibleDepartments) || $visibleDepartments === []) {
+    $visibleDepartments = $defaultDepartments;
+}
 ?>
 <!-- Top Utility Bar (Marketplace Internacional) -->
 <div style="background: #06090e; border-bottom: 1px solid rgba(212, 175, 55, 0.15); font-size: 11px; color: #94a3b8; padding: 6px 0;">
@@ -130,12 +157,15 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
                 <button type="button" id="btnChipsScrollLeft" class="chips-nav-btn" aria-label="Deslizar categorias para a esquerda" title="Anterior">‹</button>
                 <div class="header-quick-chips" id="headerQuickChipsTrack">
                     <a href="<?= $baseUrl ?>/loja" class="<?= (empty($currentCat) && empty($currentSort)) ? 'active' : '' ?>">🔥 Super Ofertas</a>
-                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Eletrônicos & Telefonia') ?>" class="<?= (stripos($currentCat, 'eletrônic') !== false || stripos($currentCat, 'telefonia') !== false || stripos($currentCat, 'tecnologia') !== false) ? 'active' : '' ?>">Eletrônicos & Telefonia</a>
-                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Relógios & Smartwatches') ?>" class="<?= (stripos($currentCat, 'relógio') !== false || stripos($currentCat, 'relogio') !== false || stripos($currentCat, 'smartwatch') !== false) ? 'active' : '' ?>">Relógios & Smartwatches</a>
-                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Casa, Iluminação & Eletro') ?>" class="<?= (stripos($currentCat, 'casa') !== false || stripos($currentCat, 'iluminação') !== false || stripos($currentCat, 'eletro') !== false) ? 'active' : '' ?>">Casa, Iluminação & Eletro</a>
-                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Ferramentas & Utilidades') ?>" class="<?= (stripos($currentCat, 'ferramenta') !== false || stripos($currentCat, 'utilidade') !== false) ? 'active' : '' ?>">Ferramentas & Utilidades</a>
-                    <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Beleza, Saúde & Maquiagem') ?>" class="<?= (stripos($currentCat, 'beleza') !== false || stripos($currentCat, 'saúde') !== false || stripos($currentCat, 'maquiagem') !== false) ? 'active' : '' ?>">Beleza & Saúde</a>
-                    <a href="<?= $baseUrl ?>/loja?cat=Pet+Shop" class="<?= (stripos($currentCat, 'pet') !== false) ? 'active' : '' ?>">Pet Shop</a>
+                    <?php foreach ($visibleDepartments as $deptItem):
+                        $dCode = (string)($deptItem['code'] ?? '');
+                        $dName = (string)($deptItem['name'] ?? '');
+                        if ($dName === '') continue;
+                        $isActiveChip = ($currentDeptCode !== '' && $currentDeptCode === $dCode)
+                            || ($currentCat !== '' && strcasecmp($currentCat, $dName) === 0);
+                    ?>
+                        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode($dName) ?>" class="<?= $isActiveChip ? 'active' : '' ?>"><?= htmlspecialchars($dName, ENT_QUOTES, 'UTF-8') ?></a>
+                    <?php endforeach; ?>
                     <a href="<?= $baseUrl ?>/loja?sort=sales" class="<?= ($currentSort === 'sales') ? 'active' : '' ?>">🏆 Mais Vendidos</a>
                 </div>
                 <button type="button" id="btnChipsScrollRight" class="chips-nav-btn" aria-label="Deslizar categorias para a direita" title="Próximo">›</button>
@@ -201,85 +231,22 @@ $headerIsAdmin = (bool)($layoutData['is_admin'] ?? false);
             <span>➔</span>
         </a>
 
-        <!-- Eletrônicos & Telefonia -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Eletrônicos & Telefonia') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'tech') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">📱</span>
-                <span>Eletrônicos & Telefonia</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Relógios & Smartwatches -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Relógios & Smartwatches') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'smartwatch') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">⌚</span>
-                <span>Relógios & Smartwatches</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Casa, Iluminação & Eletro -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Casa, Iluminação & Eletro') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'home') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">🏠</span>
-                <span>Casa, Iluminação & Eletro</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Ferramentas & Utilidades -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Ferramentas & Utilidades') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'tools') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">🛠️</span>
-                <span>Ferramentas & Utilidades</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Beleza, Saúde & Maquiagem -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Beleza, Saúde & Maquiagem') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'beauty') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">✨</span>
-                <span>Beleza, Saúde & Maquiagem</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Pet Shop -->
-        <a href="<?= $baseUrl ?>/loja?cat=Pet+Shop#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'pets') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">🐾</span>
-                <span>Pet Shop</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Peças & Acessórios Automotivos -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Peças & Acessórios Automotivos') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'auto') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">🚗</span>
-                <span>Peças & Acessórios Automotivos</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Roupas, Bolsas & Calçados -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Roupas, Bolsas & Calçados') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'fashion') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">👗</span>
-                <span>Roupas, Bolsas & Calçados</span>
-            </div>
-            <span>➔</span>
-        </a>
-
-        <!-- Roupa Íntima & Pijamas -->
-        <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode('Roupa Íntima & Pijamas') ?>#produtos" class="cat-drawer-item <?= ($currentDeptCode === 'lingerie') ? 'active' : '' ?>">
-            <div style="display: flex; align-items: center;">
-                <span class="item-icon">👙</span>
-                <span>Roupa Íntima & Pijamas</span>
-            </div>
-            <span>➔</span>
-        </a>
+        <!-- Departamentos Dinâmicos (controlados pelas Configurações do DomainDrop) -->
+        <?php foreach ($visibleDepartments as $deptItem):
+            $dCode = (string)($deptItem['code'] ?? '');
+            $dName = (string)($deptItem['name'] ?? '');
+            $dIcon = (string)($deptItem['icon'] ?? '🏷️');
+            if ($dName === '') continue;
+            $isActiveDrawer = ($currentDeptCode !== '' && $currentDeptCode === $dCode)
+                || ($currentCat !== '' && strcasecmp($currentCat, $dName) === 0);
+        ?>
+            <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode($dName) ?>#produtos" class="cat-drawer-item <?= $isActiveDrawer ? 'active' : '' ?>">
+                <div style="display: flex; align-items: center;">
+                    <span class="item-icon"><?= htmlspecialchars($dIcon, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span><?= htmlspecialchars($dName, ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+                <span>➔</span>
+            </a>
+        <?php endforeach; ?>
     </div>
 </aside>
