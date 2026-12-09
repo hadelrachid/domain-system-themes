@@ -1,17 +1,16 @@
 {
-  "updated_at": "2026-12-08T17:37:03-03:00",
-  "repository": "https://github.com/hadelrachid/domain-system-themes",
-  "themes": {
-    "rachidd_store": {
-      "name": "rachidd_store",
-      "title": "RachidD Store - Curadoria Inteligente & Ofertas",
-      "version": "1.0.19",
-      "author": "Rachid",
-      "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
-      "repository": "https://github.com/hadelrachid/rachidd_store",
-      "download_url": "https://github.com/hadelrachid/rachidd_store/releases/latest/download/rachidd_store.zip",
-      "sha256": "758ab74688a024a780179e73c4d5870e5b31868519ae78e169ab90791315a480",
-      "size_bytes": 2109105
+    "updated_at": "2026-12-09T00:30:10+00:00",
+    "repository": "https://github.com/hadelrachid/domain-system-themes",
+    "themes": {
+        "rachidd_store": {
+            "name": "rachidd_store",
+            "title": "RachidD Store - Curadoria Inteligente & Ofertas",
+            "version": "1.0.20",
+            "author": "Rachid",
+            "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
+            "download_url": "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/rachidd_store.zip",
+            "sha256": "4d020b6cf3aaf19f4566102abf7a180598314eb06263e8f333e0beaef16db0be",
+            "size_bytes": 2107851
+        }
     }
-  }
 }
