@@ -41,18 +41,24 @@ if ($currentQ !== '' || $currentSort !== '') {
 }
 
 // Fallback automático de OpenGraph / Twitter Cards para páginas que não definiram um card específico
-$defaultLogoAbs = rtrim($originUrl !== '' ? $originUrl : $baseUrl, '/') . '/assets/img/site-home/logo-lampada.svg';
+$assetOrigin = rtrim($originUrl !== '' ? $originUrl : $baseUrl, '/');
+$defaultLogoAbs = $assetOrigin . '/assets/img/site-home/logo-lampada.svg';
+$defaultOgImageAbs = $assetOrigin . '/assets/img/og-default.jpg';
 $hasSocialCard = method_exists($seo, 'hasSocialCard') ? (bool)$seo->hasSocialCard() : false;
 if (!$hasSocialCard) {
     $currentDesc = method_exists($seo, 'getDescription') ? (string)$seo->getDescription() : '';
     $seo->setSocialCard([
-        'type'        => 'website',
-        'locale'      => 'pt_BR',
-        'site_name'   => 'RachidD.com',
-        'title'       => $seo->getTitle(),
-        'description' => $currentDesc !== '' ? $currentDesc : 'Produtos selecionados com curadoria especializada na RachidD.com. Envio rastreado Brasil e Global e pagamento protegido.',
-        'url'         => $canonicalUrl,
-        'image'       => $defaultLogoAbs,
+        'type'         => 'website',
+        'locale'       => 'pt_BR',
+        'site_name'    => 'RachidD.com',
+        'title'        => $seo->getTitle(),
+        'description'  => $currentDesc !== '' ? $currentDesc : 'Produtos selecionados com curadoria especializada na RachidD.com. Envio rastreado Brasil e Global e pagamento protegido.',
+        'url'          => $canonicalUrl,
+        'image'        => $defaultOgImageAbs,
+        'image_type'   => 'image/jpeg',
+        'image_width'  => 1200,
+        'image_height' => 630,
+        'image_alt'    => 'RachidD.com — Curadoria Especializada & Ofertas Selecionadas',
     ]);
 }
 
