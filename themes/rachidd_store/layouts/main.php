@@ -102,6 +102,13 @@ $googleFontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Google Tag (GTM-M7G6LHQM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7G6LHQM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?= $seo->generateTags() ?>
