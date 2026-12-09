@@ -739,6 +739,13 @@ body::before {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
+.footer-payment-logo-card .footer-pix-svg {
+    width: 46px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+}
+
 .footer-payment-logo-card img {
     height: 18px;
     width: auto;
