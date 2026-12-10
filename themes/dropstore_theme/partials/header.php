@@ -17,7 +17,9 @@ $departments = [];
 if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService::class)) {
     try {
         $root = defined('DOMAIN_SYSTEM_ROOT') ? DOMAIN_SYSTEM_ROOT : dirname(__DIR__, 5);
-        $visSvc = new \DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService($root . '/config/plugins/domain_drop.json');
+        $visSvc = new \DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService(
+            configFile: $root . '/config/plugins/domain_drop.json'
+        );
         $departments = array_slice($visSvc->getVisibleDepartments(), 0, 7);
     } catch (\Throwable $e) {
         $departments = [];

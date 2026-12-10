@@ -16,7 +16,8 @@ All themes are distributed under the **MIT** license and crafted for **Domain-Sy
 
 | Theme / Slug | GitHub Repository | Author | Version | Style & Purpose |
 | :--- | :--- | :---: | :---: | :--- |
-| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.18` | High-conversion storefront (**100/100/100/100 + 2/2 Mobile** PageSpeed) inspired by AliExpress and *Arabian Nights* (Magic Lamp, Daily Wishes, Global Search, native "Was / Now" promo badges) tailored for Dropshipping. |
+| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.23` | High-conversion storefront (**100/100/100/100 + 2/2 Mobile** PageSpeed) inspired by AliExpress and *Arabian Nights* (Magic Lamp, Daily Wishes, Global Search, native "Was / Now" promo badges, Hero Trust Cards, dynamic departments) tailored for Dropshipping. |
+| **DropStore White-Label** | [hadelrachid/dropstore_theme](https://github.com/hadelrachid/dropstore_theme) | Rachid | `v1.0.1` | Generic **White-Label** storefront theme (zero hardcoded branding, PageSpeed 100 / 0 CLS, Light & Dark Modes) 100% managed by the `store_customizer` plugin and integrated with `DomainDrop` + `FlexTheme`. |
 
 ---
 

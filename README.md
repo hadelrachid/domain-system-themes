@@ -16,7 +16,8 @@ Todos os temas deste ecossistema são distribuídos sob a licença **MIT** e des
 
 | Tema / Slug | Repositório no GitHub | Autor | Versão | Estilo & Propósito |
 | :--- | :--- | :---: | :---: | :--- |
-| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.18` | Vitrine de alta conversão (PageSpeed **100/100/100/100 + 2/2 Mobile**) inspirada no AliExpress e *Mil e Uma Noites* (Lâmpada Mágica, Desejos do Dia, Busca Global, selos promocionais "De / Por") focada em Dropshipping. |
+| **RachidD Store** | [hadelrachid/rachidd_store](https://github.com/hadelrachid/rachidd_store) | Rachid | `v1.0.23` | Vitrine de alta conversão (PageSpeed **100/100/100/100 + 2/2 Mobile**) inspirada no AliExpress e *Mil e Uma Noites* (Lâmpada Mágica, Desejos do Dia, Busca Global, selos promocionais "De / Por", Hero Trust Cards, departamentos dinâmicos) focada em Dropshipping. |
+| **DropStore White-Label** | [hadelrachid/dropstore_theme](https://github.com/hadelrachid/dropstore_theme) | Rachid | `v1.0.1` | Tema genérico **White-Label** (zero hardcode, PageSpeed 100 / 0 CLS, Modo Claro & Escuro) 100% administrado pelo plugin `store_customizer` e integrado ao `DomainDrop` + `FlexTheme`. |
 
 ---
 
