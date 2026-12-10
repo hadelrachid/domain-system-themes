@@ -60,6 +60,20 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             </div>
             <a href="<?= $baseUrl ?>/meus-pedidos" class="utility-link">Meus Pedidos</a>
             <a href="<?= $baseUrl ?>/rastrear" class="utility-link">Rastrear</a>
+            <?php
+            $navExtensions = (isset($layoutData['nav_extensions']) && is_array($layoutData['nav_extensions']))
+                ? $layoutData['nav_extensions']
+                : [];
+            foreach ($navExtensions as $navExt):
+                if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
+                    continue;
+                }
+                $extHref = htmlspecialchars((string)$navExt['url'], ENT_QUOTES, 'UTF-8');
+                $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
+                $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '';
+            ?>
+                <a href="<?= $extHref ?>" class="utility-link"><?= $extIcon . $extLbl ?></a>
+            <?php endforeach; ?>
             <?php if ($headerIsAdmin): ?>
                 <a href="<?= $baseUrl ?>/admin/dropship" style="color: #D4AF37; text-decoration: none; font-weight: 600;">Seller</a>
             <?php endif; ?>
@@ -167,6 +181,16 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                         <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode($dName) ?>" class="<?= $isActiveChip ? 'active' : '' ?>"><?= htmlspecialchars($dName, ENT_QUOTES, 'UTF-8') ?></a>
                     <?php endforeach; ?>
                     <a href="<?= $baseUrl ?>/loja?sort=sales" class="<?= ($currentSort === 'sales') ? 'active' : '' ?>">🏆 Mais Vendidos</a>
+                    <?php foreach ($navExtensions as $navExt):
+                        if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
+                            continue;
+                        }
+                        $extHref = htmlspecialchars((string)$navExt['url'], ENT_QUOTES, 'UTF-8');
+                        $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
+                        $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '';
+                    ?>
+                        <a href="<?= $extHref ?>"><?= $extIcon . $extLbl ?></a>
+                    <?php endforeach; ?>
                 </div>
                 <button type="button" id="btnChipsScrollRight" class="chips-nav-btn" aria-label="Deslizar categorias para a direita" title="Próximo">›</button>
             </div>
@@ -209,6 +233,16 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             <?php endif; ?>
             <a href="<?= $baseUrl ?>/#desejos" class="drawer-action-btn">✨ Desejos</a>
             <a href="<?= $baseUrl ?>/rastrear" class="drawer-action-btn">📦 Rastrear</a>
+            <?php foreach ($navExtensions as $navExt):
+                if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
+                    continue;
+                }
+                $extHref = htmlspecialchars((string)$navExt['url'], ENT_QUOTES, 'UTF-8');
+                $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
+                $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '';
+            ?>
+                <a href="<?= $extHref ?>" class="drawer-action-btn"><?= $extIcon . $extLbl ?></a>
+            <?php endforeach; ?>
         </div>
     </div>
 

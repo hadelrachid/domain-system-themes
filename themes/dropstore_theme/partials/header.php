@@ -69,6 +69,19 @@ if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\Storefron
                 ?>
                 <a href="<?= $esc($baseUrl . '/loja?cat=' . rawurlencode($dName)) ?>" class="ds-nav-link"><?= $esc($dName) ?></a>
             <?php endforeach; ?>
+            <?php
+            $navExtensions = (isset($layoutData['nav_extensions']) && is_array($layoutData['nav_extensions']))
+                ? $layoutData['nav_extensions']
+                : [];
+            foreach ($navExtensions as $navExt):
+                if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
+                    continue;
+                }
+                $extHref = (string)$navExt['url'];
+                $extIcon = !empty($navExt['icon']) ? ((string)$navExt['icon'] . ' ') : '';
+            ?>
+                <a href="<?= $esc($extHref) ?>" class="ds-nav-link"><?= $esc($extIcon . (string)$navExt['label']) ?></a>
+            <?php endforeach; ?>
             <?php foreach ($customLinks as $lnk): ?>
                 <?php
                 $lbl = trim((string)($lnk['label'] ?? ''));
