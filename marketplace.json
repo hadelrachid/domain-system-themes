@@ -1,17 +1,26 @@
 {
-  "updated_at": "2026-12-09T01:31:31-03:00",
-  "repository": "https://github.com/hadelrachid/domain-system-themes",
-  "themes": {
-    "rachidd_store": {
-      "name": "rachidd_store",
-      "title": "RachidD Store - Curadoria Inteligente & Ofertas",
-      "version": "1.0.23",
-      "author": "Rachid",
-      "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
-      "repository": "https://github.com/hadelrachid/rachidd_store",
-      "download_url": "https://github.com/hadelrachid/rachidd_store/releases/latest/download/rachidd_store.zip",
-      "sha256": "4ba83902a5093044c6135c833411416d7718f63f312c6e76fde7251b81aacf8b",
-      "size_bytes": 2245196
+    "updated_at": "2026-12-10T00:07:49+00:00",
+    "repository": "https://github.com/hadelrachid/domain-system-themes",
+    "themes": {
+        "dropstore_theme": {
+            "name": "dropstore_theme",
+            "title": "DropStore White-Label — Tema Genérico E-commerce & Dropshipping",
+            "version": "1.0.0",
+            "author": "Rachid",
+            "description": "Tema White-Label de alta performance (PageSpeed 100 / 0 CLS) 100% configurável pelo plugin Store Customizer e integrado ao DomainDrop. Suporta Modo Claro/Escuro, logo, menus, hero, WhatsApp e redes sociais sem editar código.",
+            "download_url": "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/dropstore_theme.zip",
+            "sha256": "ebddb9ff5b0a5235359390304b2454d12957a52ca4fa0d28a6589fbb5c2b816a",
+            "size_bytes": 11289
+        },
+        "rachidd_store": {
+            "name": "rachidd_store",
+            "title": "RachidD Store - Curadoria Inteligente & Ofertas",
+            "version": "1.0.23",
+            "author": "Rachid",
+            "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
+            "download_url": "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/rachidd_store.zip",
+            "sha256": "ad18df8f1f62fd5dfd367c72b63e7ae6517aae8704bc62da305fe83c7fd9dd1f",
+            "size_bytes": 2243356
+        }
     }
-  }
 }
