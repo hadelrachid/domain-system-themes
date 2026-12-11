@@ -1,4 +1,4 @@
-# RachidD Store (`v1.0.18`) - Official Dropshipping & Marketplace Theme 🧞‍♂️✨
+# RachidD Store (`v1.0.24`) - Official Dropshipping & Marketplace Theme 🧞‍♂️✨
 
 > Official theme for the **[Domain-System OS (CockPit)](https://github.com/hadelrachid/domain-system)** ecosystem.
 
@@ -6,7 +6,7 @@
 - **Aladdin's Magic Lamp:** Dynamic hero banner showcasing featured product drops.
 - **Daily Wishes:** Interactive product showcase spotlighting top trending items.
 - **Global Search Bar:** Instant product querying across imported inventory.
-- **Fast, Mobile-First Design (Google PageSpeed 100/100/100/100 + 2/2 Mobile):** Engineered for zero mobile CLS (`font-display: optional`, explicit `1:1` image dimensions), native "Was / Now" promotional discount badges (`-X% OFF`), and zero heavy third-party script bloat.
+- **Fast, Mobile-First Design (Google PageSpeed 100/100/100/100 + 2/2 Mobile & 100 Desktop):** Engineered for zero mobile CLS (`font-display: optional`, explicit `1:1` image dimensions), mobile Hero Trust Cards, dynamic `DomainDrop` departments, decoupled header extension slots (`nav_extensions` for `DomainBlog`), native "Was / Now" promotional discount badges (`-X% OFF`), and zero heavy third-party script bloat.
 
 ---
 
