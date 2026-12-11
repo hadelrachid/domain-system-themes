@@ -84,8 +84,9 @@ $visibleI18nOpts = array_values(array_filter([
 <header class="ds-header">
     <div class="ds-container ds-header-main">
         <a href="<?= $esc($baseUrl ?: '/') ?>" class="ds-brand-link" aria-label="<?= $esc($storeName) ?>">
-            <?php if ($logoUrl !== ''): ?>
-                <img src="<?= $esc($logoUrl) ?>" alt="<?= $esc($storeName) ?>" width="40" height="40" class="ds-brand-logo">
+            <?php $safeLogoUrl = $safeNavUrl($logoUrl); ?>
+            <?php if ($safeLogoUrl !== ''): ?>
+                <img src="<?= $esc($safeLogoUrl) ?>" alt="<?= $esc($storeName) ?>" width="40" height="40" fetchpriority="high" decoding="async" class="ds-brand-logo">
             <?php endif; ?>
             <span class="ds-brand-name"><?= $esc($storeName) ?></span>
         </a>
@@ -124,7 +125,10 @@ $visibleI18nOpts = array_values(array_filter([
                 if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
                     continue;
                 }
-                $extHref = (string)$navExt['url'];
+                $extHref = $safeNavUrl((string)$navExt['url']);
+                if ($extHref === '') {
+                    continue;
+                }
                 $extIcon = !empty($navExt['icon']) ? ((string)$navExt['icon'] . ' ') : '';
             ?>
                 <a href="<?= $esc($extHref) ?>" class="ds-nav-link"><?= $esc($extIcon . (string)$navExt['label']) ?></a>
@@ -132,7 +136,7 @@ $visibleI18nOpts = array_values(array_filter([
             <?php foreach ($customLinks as $lnk): ?>
                 <?php
                 $lbl = trim((string)($lnk['label'] ?? ''));
-                $href = trim((string)($lnk['url'] ?? ''));
+                $href = $safeNavUrl((string)($lnk['url'] ?? ''));
                 if ($lbl === '' || $href === '') {
                     continue;
                 }
