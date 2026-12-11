@@ -55,16 +55,39 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
         </div>
         <div style="display: flex; align-items: center; gap: 14px;">
             <?php
+            $safeNavUrl = static function (string $u): string {
+                $u = trim($u);
+                if ($u === '' || preg_match('/[\x00-\x1F\x7F]/', $u) === 1) {
+                    return '';
+                }
+                if (preg_match('#^https?://#i', $u) === 1) {
+                    return $u;
+                }
+                if (str_starts_with($u, '/') && !str_starts_with($u, '//') && !str_starts_with($u, '/\\')) {
+                    return $u;
+                }
+                return '';
+            };
             $i18nData = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : null;
             $activeCur = $i18nData !== null ? strtoupper((string)($i18nData['currency'] ?? 'BRL')) : 'BRL';
             $activeSym = $i18nData !== null ? (string)($i18nData['currency_symbol'] ?? 'R$') : 'R$';
-            $switchUrl = $i18nData !== null ? (string)($i18nData['switch_url'] ?? '/i18n/switch') : '';
-            $currentReqUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
-            if ($currentReqUri === '' || !str_starts_with($currentReqUri, '/') || str_starts_with($currentReqUri, '//')) {
-                $currentReqUri = '/';
-            }
+            $switchUrl = $i18nData !== null ? $safeNavUrl((string)($i18nData['switch_url'] ?? '/i18n/switch')) : '';
+            $enabledCurs = ($i18nData !== null && is_array($i18nData['enabled_currencies'] ?? null))
+                ? array_map('strtoupper', array_map('strval', $i18nData['enabled_currencies']))
+                : ['BRL', 'EUR', 'USD'];
+            $currentReqUri = $safeNavUrl((string)($layoutData['request_path'] ?? ($_SERVER['REQUEST_URI'] ?? '/'))) ?: '/';
+            $allI18nOpts = [
+                'BRL' => ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
+                'EUR' => ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
+                'GBP' => ['loc' => 'en-US', 'cur' => 'GBP', 'lbl' => '🇬🇧 EN • GBP (£)'],
+                'USD' => ['loc' => 'en-US', 'cur' => 'USD', 'lbl' => '🇺🇸 EN • USD ($)'],
+            ];
+            $visibleI18nOpts = array_values(array_filter(
+                $allI18nOpts,
+                static fn (array $o): bool => in_array($o['cur'], $enabledCurs, true)
+            ));
             ?>
-            <?php if ($i18nData !== null && $switchUrl !== ''): ?>
+            <?php if ($i18nData !== null && $switchUrl !== '' && count($visibleI18nOpts) > 1): ?>
                 <details style="position: relative; display: inline-block;">
                     <summary style="list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.06); padding: 2px 9px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.35); color: #fff; font-weight: 600;" title="Alterar Idioma e Moeda">
                         <span>🌐</span>
@@ -73,12 +96,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     </summary>
                     <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 175px; background: #141a24; border: 1px solid rgba(212,175,55,0.4); border-radius: 10px; padding: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.45); z-index: 9999; display: grid; gap: 4px;">
                         <?php
-                        $i18nPresets = [
-                            ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
-                            ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
-                            ['loc' => 'en-US', 'cur' => 'USD', 'lbl' => '🇺🇸 EN • USD ($)'],
-                        ];
-                        foreach ($i18nPresets as $opt):
+                        foreach ($visibleI18nOpts as $opt):
                             $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
                             $isOptActive = ($activeCur === $opt['cur']);
                         ?>
@@ -91,7 +109,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             <?php else: ?>
                 <div style="display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" title="Moeda e Região">
                     <span>🌐</span>
-                    <span style="color: #fff; font-weight: 600;">BRL (R$)</span>
+                    <span style="color: #fff; font-weight: 600;"><?= htmlspecialchars($activeCur . ' (' . $activeSym . ')', ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             <?php endif; ?>
             <a href="<?= $baseUrl ?>/meus-pedidos" class="utility-link">Meus Pedidos</a>
@@ -100,16 +118,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             $navExtensions = (isset($layoutData['nav_extensions']) && is_array($layoutData['nav_extensions']))
                 ? $layoutData['nav_extensions']
                 : [];
-            foreach ($navExtensions as $navExt):
-                if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
-                    continue;
-                }
-                $extHref = htmlspecialchars((string)$navExt['url'], ENT_QUOTES, 'UTF-8');
-                $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
-                $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '';
             ?>
-                <a href="<?= $extHref ?>" class="utility-link"><?= $extIcon . $extLbl ?></a>
-            <?php endforeach; ?>
             <?php if ($headerIsAdmin): ?>
                 <a href="<?= $baseUrl ?>/admin/dropship" style="color: #D4AF37; text-decoration: none; font-weight: 600;">Seller</a>
             <?php endif; ?>
@@ -142,16 +151,15 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     <span class="btn-label-text">Desejos do Dia</span>
                 </a>
                 <?php
-                $hasBlogExt = false;
-                foreach ($navExtensions as $navExt) {
+                foreach ($navExtensions as $navExt):
                     if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
                         continue;
                     }
-                    $extRawUrl = (string)$navExt['url'];
-                    if (stripos($extRawUrl, '/blog') !== false) {
-                        $hasBlogExt = true;
+                    $cleanExtUrl = $safeNavUrl((string)$navExt['url']);
+                    if ($cleanExtUrl === '') {
+                        continue;
                     }
-                    $extHref = htmlspecialchars($extRawUrl, ENT_QUOTES, 'UTF-8');
+                    $extHref = htmlspecialchars($cleanExtUrl, ENT_QUOTES, 'UTF-8');
                     $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
                     $extIcon = !empty($navExt['icon']) ? htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') : '✍️';
                 ?>
@@ -159,15 +167,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                         <span><?= $extIcon ?></span>
                         <span class="btn-label-text"><?= $extLbl ?></span>
                     </a>
-                <?php
-                }
-                if (!$hasBlogExt):
-                ?>
-                    <a href="<?= $baseUrl ?>/blog" class="btn-desejos" title="Blog, Reviews & Guias de Compra">
-                        <span>✍️</span>
-                        <span class="btn-label-text">Blog</span>
-                    </a>
-                <?php endif; ?>
+                <?php endforeach; ?>
                 <?php if ($customerLoggedId > 0): ?>
                     <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" class="btn-desejos" title="Meus Pedidos (Pendentes, Pagos e Cancelados)">
                         <span>📦</span>
@@ -244,16 +244,6 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                         <a href="<?= $baseUrl ?>/loja?cat=<?= urlencode($dName) ?>" class="<?= $isActiveChip ? 'active' : '' ?>"><?= htmlspecialchars($dName, ENT_QUOTES, 'UTF-8') ?></a>
                     <?php endforeach; ?>
                     <a href="<?= $baseUrl ?>/loja?sort=sales" class="<?= ($currentSort === 'sales') ? 'active' : '' ?>">🏆 Mais Vendidos</a>
-                    <?php foreach ($navExtensions as $navExt):
-                        if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
-                            continue;
-                        }
-                        $extHref = htmlspecialchars((string)$navExt['url'], ENT_QUOTES, 'UTF-8');
-                        $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
-                        $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '';
-                    ?>
-                        <a href="<?= $extHref ?>"><?= $extIcon . $extLbl ?></a>
-                    <?php endforeach; ?>
                 </div>
                 <button type="button" id="btnChipsScrollRight" class="chips-nav-btn" aria-label="Deslizar categorias para a direita" title="Próximo">›</button>
             </div>
@@ -297,24 +287,20 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             <a href="<?= $baseUrl ?>/#desejos" class="drawer-action-btn">✨ Desejos</a>
             <a href="<?= $baseUrl ?>/rastrear" class="drawer-action-btn">📦 Rastrear</a>
             <?php
-            $drawerHasBlogExt = false;
             foreach ($navExtensions as $navExt):
                 if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
                     continue;
                 }
-                $extRawUrl = (string)$navExt['url'];
-                if (stripos($extRawUrl, '/blog') !== false) {
-                    $drawerHasBlogExt = true;
+                $cleanExtUrl = $safeNavUrl((string)$navExt['url']);
+                if ($cleanExtUrl === '') {
+                    continue;
                 }
-                $extHref = htmlspecialchars($extRawUrl, ENT_QUOTES, 'UTF-8');
+                $extHref = htmlspecialchars($cleanExtUrl, ENT_QUOTES, 'UTF-8');
                 $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
                 $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '✍️ ';
             ?>
                 <a href="<?= $extHref ?>" class="drawer-action-btn"><?= $extIcon . $extLbl ?></a>
             <?php endforeach; ?>
-            <?php if (!$drawerHasBlogExt): ?>
-                <a href="<?= $baseUrl ?>/blog" class="drawer-action-btn">✍️ Blog</a>
-            <?php endif; ?>
         </div>
     </div>
 

@@ -27,31 +27,46 @@ if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\Storefron
 }
 ?>
 <?php
+$safeNavUrl = static function (string $u): string {
+    $u = trim($u);
+    if ($u === '' || preg_match('/[\x00-\x1F\x7F]/', $u) === 1) {
+        return '';
+    }
+    if (preg_match('#^https?://#i', $u) === 1) {
+        return $u;
+    }
+    if (str_starts_with($u, '/') && !str_starts_with($u, '//') && !str_starts_with($u, '/\\')) {
+        return $u;
+    }
+    return '';
+};
 $i18nData = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : null;
 $activeCur = $i18nData !== null ? strtoupper((string)($i18nData['currency'] ?? 'BRL')) : '';
 $activeSym = $i18nData !== null ? (string)($i18nData['currency_symbol'] ?? '') : '';
-$switchUrl = $i18nData !== null ? (string)($i18nData['switch_url'] ?? '/i18n/switch') : '';
-$currentReqUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
-if ($currentReqUri === '' || !str_starts_with($currentReqUri, '/') || str_starts_with($currentReqUri, '//')) {
-    $currentReqUri = '/';
-}
+$switchUrl = $i18nData !== null ? $safeNavUrl((string)($i18nData['switch_url'] ?? '/i18n/switch')) : '';
+$enabledCurs = ($i18nData !== null && is_array($i18nData['enabled_currencies'] ?? null))
+    ? array_map('strtoupper', array_map('strval', $i18nData['enabled_currencies']))
+    : ['BRL', 'EUR', 'USD'];
+$currentReqUri = $safeNavUrl((string)($layoutData['request_path'] ?? ($_SERVER['REQUEST_URI'] ?? '/'))) ?: '/';
+$visibleI18nOpts = array_values(array_filter([
+    ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
+    ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
+    ['loc' => 'en-US', 'cur' => 'GBP', 'lbl' => '🇬🇧 EN • GBP (£)'],
+    ['loc' => 'en-US', 'cur' => 'USD', 'lbl' => '🇺🇸 EN • USD ($)'],
+], static fn (array $o): bool => in_array($o['cur'], $enabledCurs, true)));
 ?>
 <?php if ($topBarText !== '' || $i18nData !== null): ?>
 <div class="ds-topbar">
     <div class="ds-container ds-topbar-inner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <span><?= $esc($topBarText) ?></span>
-        <?php if ($i18nData !== null && $switchUrl !== ''): ?>
+        <?php if ($i18nData !== null && $switchUrl !== '' && count($visibleI18nOpts) > 1): ?>
             <details style="position: relative; display: inline-block;">
                 <summary style="list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.28); font-size: 12px; font-weight: 700;">
                     <span>🌐 <?= $esc($activeCur . ' (' . $activeSym . ')') ?> ▾</span>
                 </summary>
                 <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.4); z-index: 9999; display: grid; gap: 4px;">
                     <?php
-                    foreach ([
-                        ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
-                        ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
-                        ['loc' => 'en-US', 'cur' => 'USD', 'lbl' => '🇺🇸 EN • USD ($)'],
-                    ] as $opt):
+                    foreach ($visibleI18nOpts as $opt):
                         $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
                         $isAct = ($activeCur === $opt['cur']);
                     ?>
