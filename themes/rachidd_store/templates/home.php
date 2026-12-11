@@ -482,6 +482,31 @@ if ($homeBlogPosts !== []):
 ?>
 <style>
     .home-blog-rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .home-blog-card {
+        background: #141a24;
+        border: 1.5px solid rgba(255,255,255,0.1);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        will-change: transform;
+    }
+    .home-blog-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        background: #1c2433;
+        border-color: #D4AF37;
+        box-shadow: 0 18px 38px rgba(212, 175, 55, 0.22), 0 0 0 1px rgba(240, 208, 96, 0.35);
+    }
+    .home-blog-card-media { display: block; background: #0f172a; overflow: hidden; }
+    .home-blog-card-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .home-blog-card:hover .home-blog-card-media img { transform: scale(1.05); }
+    .home-blog-card-title { color: #fff; text-decoration: none; transition: color 0.22s ease; }
+    .home-blog-card:hover .home-blog-card-title { color: #F0D060; }
+    @media (prefers-reduced-motion: reduce) {
+        .home-blog-card, .home-blog-card-media img { transition: none; }
+        .home-blog-card:hover, .home-blog-card:hover .home-blog-card-media img { transform: none; }
+    }
     @media (max-width: 768px) {
         .home-blog-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
         .home-blog-rail > article { flex: 0 0 84%; scroll-snap-align: start; }
@@ -511,10 +536,10 @@ if ($homeBlogPosts !== []):
                 $bpDate = htmlspecialchars((string)($bp['published_br'] ?? ''), ENT_QUOTES, 'UTF-8');
                 $bpMins = max(1, (int)($bp['reading_min'] ?? 1));
                 ?>
-                <article style="background: #141a24; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">
+                <article class="home-blog-card">
                     <?php if ($bpCover !== ''): ?>
-                        <a href="<?= $bpUrl ?>" style="display: block; background: #0f172a;">
-                            <img src="<?= $bpCover ?>" alt="<?= $bpTitle ?>" width="480" height="270" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                        <a href="<?= $bpUrl ?>" class="home-blog-card-media">
+                            <img src="<?= $bpCover ?>" alt="<?= $bpTitle ?>" width="480" height="270" loading="lazy" decoding="async">
                         </a>
                     <?php endif; ?>
                     <div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
@@ -523,7 +548,7 @@ if ($homeBlogPosts !== []):
                             <span>⏱️ <?= $bpMins ?> min</span>
                         </div>
                         <h3 style="margin: 0; font-size: 17px; line-height: 1.35; font-weight: 800;">
-                            <a href="<?= $bpUrl ?>" style="color: #fff; text-decoration: none;"><?= $bpTitle ?></a>
+                            <a href="<?= $bpUrl ?>" class="home-blog-card-title"><?= $bpTitle ?></a>
                         </h3>
                         <?php if ($bpExcerpt !== ''): ?>
                             <p style="margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.5;"><?= $bpExcerpt ?></p>

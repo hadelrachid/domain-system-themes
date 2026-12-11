@@ -105,6 +105,33 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     <span>✨</span>
                     <span class="btn-label-text">Desejos do Dia</span>
                 </a>
+                <?php
+                $hasBlogExt = false;
+                foreach ($navExtensions as $navExt) {
+                    if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
+                        continue;
+                    }
+                    $extRawUrl = (string)$navExt['url'];
+                    if (stripos($extRawUrl, '/blog') !== false) {
+                        $hasBlogExt = true;
+                    }
+                    $extHref = htmlspecialchars($extRawUrl, ENT_QUOTES, 'UTF-8');
+                    $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
+                    $extIcon = !empty($navExt['icon']) ? htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') : '✍️';
+                ?>
+                    <a href="<?= $extHref ?>" class="btn-desejos" title="<?= $extLbl ?>">
+                        <span><?= $extIcon ?></span>
+                        <span class="btn-label-text"><?= $extLbl ?></span>
+                    </a>
+                <?php
+                }
+                if (!$hasBlogExt):
+                ?>
+                    <a href="<?= $baseUrl ?>/blog" class="btn-desejos" title="Blog, Reviews & Guias de Compra">
+                        <span>✍️</span>
+                        <span class="btn-label-text">Blog</span>
+                    </a>
+                <?php endif; ?>
                 <?php if ($customerLoggedId > 0): ?>
                     <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" class="btn-desejos" title="Meus Pedidos (Pendentes, Pagos e Cancelados)">
                         <span>📦</span>
@@ -233,16 +260,25 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             <?php endif; ?>
             <a href="<?= $baseUrl ?>/#desejos" class="drawer-action-btn">✨ Desejos</a>
             <a href="<?= $baseUrl ?>/rastrear" class="drawer-action-btn">📦 Rastrear</a>
-            <?php foreach ($navExtensions as $navExt):
+            <?php
+            $drawerHasBlogExt = false;
+            foreach ($navExtensions as $navExt):
                 if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {
                     continue;
                 }
-                $extHref = htmlspecialchars((string)$navExt['url'], ENT_QUOTES, 'UTF-8');
+                $extRawUrl = (string)$navExt['url'];
+                if (stripos($extRawUrl, '/blog') !== false) {
+                    $drawerHasBlogExt = true;
+                }
+                $extHref = htmlspecialchars($extRawUrl, ENT_QUOTES, 'UTF-8');
                 $extLbl = htmlspecialchars((string)$navExt['label'], ENT_QUOTES, 'UTF-8');
-                $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '';
+                $extIcon = !empty($navExt['icon']) ? (htmlspecialchars((string)$navExt['icon'], ENT_QUOTES, 'UTF-8') . ' ') : '✍️ ';
             ?>
                 <a href="<?= $extHref ?>" class="drawer-action-btn"><?= $extIcon . $extLbl ?></a>
             <?php endforeach; ?>
+            <?php if (!$drawerHasBlogExt): ?>
+                <a href="<?= $baseUrl ?>/blog" class="drawer-action-btn">✍️ Blog</a>
+            <?php endif; ?>
         </div>
     </div>
 
