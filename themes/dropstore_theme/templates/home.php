@@ -101,3 +101,36 @@ $cards = is_array($storefront['cards'] ?? null) ? $storefront['cards'] : [];
         <?php endif; ?>
     </div>
 </section>
+
+<?php
+$homeBlogPosts = is_array($homeData['blog_recent_posts'] ?? null) ? $homeData['blog_recent_posts'] : [];
+if ($homeBlogPosts !== []):
+?>
+<section style="padding: 44px 0 56px;">
+    <div class="ds-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+            <h2 style="margin: 0; font-size: 24px; font-weight: 800;">✍️ Blog &amp; Guias de Compra</h2>
+            <a href="<?= $esc($baseUrl . '/blog') ?>" style="color: var(--ds-accent, #d97706); text-decoration: none; font-weight: 700; font-size: 14px;">Ver todos os artigos →</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;">
+            <?php foreach ($homeBlogPosts as $bp): ?>
+                <article style="background: var(--ds-surface, #fff); border: 1px solid var(--ds-border, rgba(15,23,42,0.12)); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+                    <?php if (!empty($bp['cover_image'])): ?>
+                        <a href="<?= $esc((string)$bp['url']) ?>">
+                            <img src="<?= $esc((string)$bp['cover_image']) ?>" alt="<?= $esc((string)$bp['title']) ?>" width="480" height="270" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                        </a>
+                    <?php endif; ?>
+                    <div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+                        <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--ds-accent, #d97706);"><?= $esc((string)($bp['category'] ?? 'Blog')) ?></span>
+                        <h3 style="margin: 0; font-size: 17px; line-height: 1.3;"><a href="<?= $esc((string)$bp['url']) ?>" style="color: inherit; text-decoration: none;"><?= $esc((string)$bp['title']) ?></a></h3>
+                        <?php if (!empty($bp['excerpt'])): ?>
+                            <p style="margin: 0; font-size: 13.5px; opacity: 0.8;"><?= $esc(mb_substr((string)$bp['excerpt'], 0, 120)) ?></p>
+                        <?php endif; ?>
+                        <a href="<?= $esc((string)$bp['url']) ?>" style="margin-top: auto; padding-top: 8px; color: var(--ds-primary, #059669); font-weight: 800; text-decoration: none; font-size: 13px;">Ler artigo →</a>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>

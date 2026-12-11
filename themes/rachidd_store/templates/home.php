@@ -473,3 +473,69 @@ $homeCsrf = (string)($homeData['csrf_token'] ?? '');
         </div>
     </div>
 </section>
+
+
+<?php
+$homeBlogPosts = is_array($homeData['blog_recent_posts'] ?? null) ? $homeData['blog_recent_posts'] : [];
+if ($homeBlogPosts !== []):
+    $bBase = defined('BASE_URL') ? rtrim((string)BASE_URL, '/') : '';
+?>
+<style>
+    .home-blog-rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    @media (max-width: 768px) {
+        .home-blog-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+        .home-blog-rail > article { flex: 0 0 84%; scroll-snap-align: start; }
+    }
+</style>
+<section id="blog-home" style="padding: 56px 0 64px; background: #0b0f17; border-top: 1px solid rgba(212,175,55,0.14);">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; flex-wrap: wrap; gap: 14px;">
+            <div>
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(212,175,55,0.14); color: #F0D060; border: 1px solid rgba(212,175,55,0.35); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">
+                    ✍️ BLOG &amp; GUIAS DE COMPRA
+                </div>
+                <h2 style="font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #fff; margin: 0;">
+                    Últimos Artigos &amp; <span class="text-gold">Reviews</span>
+                </h2>
+            </div>
+            <a href="<?= htmlspecialchars($bBase . '/blog', ENT_QUOTES, 'UTF-8') ?>" style="color: #F0D060; text-decoration: none; font-size: 14px; font-weight: 700;">Ver todos os artigos →</a>
+        </div>
+        <div class="home-blog-rail">
+            <?php foreach ($homeBlogPosts as $bp): ?>
+                <?php
+                $bpUrl = htmlspecialchars((string)($bp['url'] ?? ($bBase . '/blog')), ENT_QUOTES, 'UTF-8');
+                $bpTitle = htmlspecialchars((string)($bp['title'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $bpCat = htmlspecialchars((string)($bp['category'] ?? 'Blog'), ENT_QUOTES, 'UTF-8');
+                $bpExcerpt = htmlspecialchars(mb_substr((string)($bp['excerpt'] ?? ''), 0, 120), ENT_QUOTES, 'UTF-8');
+                $bpCover = htmlspecialchars((string)($bp['cover_image'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $bpDate = htmlspecialchars((string)($bp['published_br'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $bpMins = max(1, (int)($bp['reading_min'] ?? 1));
+                ?>
+                <article style="background: #141a24; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">
+                    <?php if ($bpCover !== ''): ?>
+                        <a href="<?= $bpUrl ?>" style="display: block; background: #0f172a;">
+                            <img src="<?= $bpCover ?>" alt="<?= $bpTitle ?>" width="480" height="270" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                        </a>
+                    <?php endif; ?>
+                    <div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+                        <div style="display: flex; gap: 10px; align-items: center; font-size: 11.5px; color: #94a3b8;">
+                            <span style="background: rgba(245,158,11,0.18); color: #fcd34d; padding: 3px 9px; border-radius: 99px; font-weight: 800; text-transform: uppercase;"><?= $bpCat ?></span>
+                            <span>⏱️ <?= $bpMins ?> min</span>
+                        </div>
+                        <h3 style="margin: 0; font-size: 17px; line-height: 1.35; font-weight: 800;">
+                            <a href="<?= $bpUrl ?>" style="color: #fff; text-decoration: none;"><?= $bpTitle ?></a>
+                        </h3>
+                        <?php if ($bpExcerpt !== ''): ?>
+                            <p style="margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.5;"><?= $bpExcerpt ?></p>
+                        <?php endif; ?>
+                        <div style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8;">
+                            <span><?= $bpDate ?></span>
+                            <a href="<?= $bpUrl ?>" style="color: #34d399; font-weight: 800; text-decoration: none;">Ler Guia →</a>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
