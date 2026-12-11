@@ -54,10 +54,46 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             <span class="hide-mobile">🚚 Envio com código rastreado para todo o Brasil</span>
         </div>
         <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" title="Moeda e Região">
-                <span>🌐</span>
-                <span style="color: #fff; font-weight: 600;">BRL (R$)</span>
-            </div>
+            <?php
+            $i18nData = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : null;
+            $activeCur = $i18nData !== null ? strtoupper((string)($i18nData['currency'] ?? 'BRL')) : 'BRL';
+            $activeSym = $i18nData !== null ? (string)($i18nData['currency_symbol'] ?? 'R$') : 'R$';
+            $switchUrl = $i18nData !== null ? (string)($i18nData['switch_url'] ?? '/i18n/switch') : '';
+            $currentReqUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
+            if ($currentReqUri === '' || !str_starts_with($currentReqUri, '/') || str_starts_with($currentReqUri, '//')) {
+                $currentReqUri = '/';
+            }
+            ?>
+            <?php if ($i18nData !== null && $switchUrl !== ''): ?>
+                <details style="position: relative; display: inline-block;">
+                    <summary style="list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.06); padding: 2px 9px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.35); color: #fff; font-weight: 600;" title="Alterar Idioma e Moeda">
+                        <span>🌐</span>
+                        <span><?= htmlspecialchars($activeCur . ' (' . $activeSym . ')', ENT_QUOTES, 'UTF-8') ?></span>
+                        <span style="font-size: 10px; opacity: 0.8;">▾</span>
+                    </summary>
+                    <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 175px; background: #141a24; border: 1px solid rgba(212,175,55,0.4); border-radius: 10px; padding: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.45); z-index: 9999; display: grid; gap: 4px;">
+                        <?php
+                        $i18nPresets = [
+                            ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
+                            ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
+                            ['loc' => 'en-US', 'cur' => 'USD', 'lbl' => '🇺🇸 EN • USD ($)'],
+                        ];
+                        foreach ($i18nPresets as $opt):
+                            $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
+                            $isOptActive = ($activeCur === $opt['cur']);
+                        ?>
+                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
+                                <?= htmlspecialchars($opt['lbl'], ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </details>
+            <?php else: ?>
+                <div style="display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" title="Moeda e Região">
+                    <span>🌐</span>
+                    <span style="color: #fff; font-weight: 600;">BRL (R$)</span>
+                </div>
+            <?php endif; ?>
             <a href="<?= $baseUrl ?>/meus-pedidos" class="utility-link">Meus Pedidos</a>
             <a href="<?= $baseUrl ?>/rastrear" class="utility-link">Rastrear</a>
             <?php

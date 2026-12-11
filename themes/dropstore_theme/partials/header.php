@@ -26,10 +26,42 @@ if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\Storefron
     }
 }
 ?>
-<?php if ($topBarText !== ''): ?>
+<?php
+$i18nData = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : null;
+$activeCur = $i18nData !== null ? strtoupper((string)($i18nData['currency'] ?? 'BRL')) : '';
+$activeSym = $i18nData !== null ? (string)($i18nData['currency_symbol'] ?? '') : '';
+$switchUrl = $i18nData !== null ? (string)($i18nData['switch_url'] ?? '/i18n/switch') : '';
+$currentReqUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
+if ($currentReqUri === '' || !str_starts_with($currentReqUri, '/') || str_starts_with($currentReqUri, '//')) {
+    $currentReqUri = '/';
+}
+?>
+<?php if ($topBarText !== '' || $i18nData !== null): ?>
 <div class="ds-topbar">
-    <div class="ds-container ds-topbar-inner">
+    <div class="ds-container ds-topbar-inner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <span><?= $esc($topBarText) ?></span>
+        <?php if ($i18nData !== null && $switchUrl !== ''): ?>
+            <details style="position: relative; display: inline-block;">
+                <summary style="list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.28); font-size: 12px; font-weight: 700;">
+                    <span>🌐 <?= $esc($activeCur . ' (' . $activeSym . ')') ?> ▾</span>
+                </summary>
+                <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.4); z-index: 9999; display: grid; gap: 4px;">
+                    <?php
+                    foreach ([
+                        ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
+                        ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
+                        ['loc' => 'en-US', 'cur' => 'USD', 'lbl' => '🇺🇸 EN • USD ($)'],
+                    ] as $opt):
+                        $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
+                        $isAct = ($activeCur === $opt['cur']);
+                    ?>
+                        <a href="<?= $esc($optUrl) ?>" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isAct ? '#0f172a' : '#f8fafc' ?>; background: <?= $isAct ? '#f59e0b' : 'transparent' ?>;">
+                            <?= $esc($opt['lbl']) ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </details>
+        <?php endif; ?>
     </div>
 </div>
 <?php endif; ?>
