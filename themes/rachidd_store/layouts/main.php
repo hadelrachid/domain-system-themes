@@ -28,6 +28,7 @@ $currentQ = trim((string)($layoutData['current_q'] ?? ($_GET['q'] ?? '')));
 $currentSort = trim((string)($layoutData['current_sort'] ?? ($_GET['sort'] ?? '')));
 
 $existingCanonical = method_exists($seo, 'getCanonical') ? trim((string)$seo->getCanonical()) : '';
+$canonicalUrl = $existingCanonical;
 if ($existingCanonical === '') {
     $canonicalUrl = rtrim($originUrl, '/') . ($requestPath === '/' ? '' : $requestPath);
     if ($currentCat !== '' && $requestPath === '/loja') {
