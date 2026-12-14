@@ -180,7 +180,7 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag): s
                     <span>🔍</span>
                     <span>Ver Detalhes</span>
                 </a>
-                <a href="<?= htmlspecialchars($checkoutUrl, ENT_QUOTES, 'UTF-8') ?>" class="home-btn-buy">
+                <a href="<?= htmlspecialchars($checkoutUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" class="home-btn-buy">
                     Comprar ➔
                 </a>
             </div>

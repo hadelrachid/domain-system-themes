@@ -100,7 +100,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                             $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
                             $isOptActive = ($activeCur === $opt['cur']);
                         ?>
-                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
+                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
                                 <?= htmlspecialchars($opt['lbl'], ENT_QUOTES, 'UTF-8') ?>
                             </a>
                         <?php endforeach; ?>
@@ -112,8 +112,8 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     <span style="color: #fff; font-weight: 600;"><?= htmlspecialchars($activeCur . ' (' . $activeSym . ')', ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             <?php endif; ?>
-            <a href="<?= $baseUrl ?>/meus-pedidos" class="utility-link">Meus Pedidos</a>
-            <a href="<?= $baseUrl ?>/rastrear" class="utility-link">Rastrear</a>
+            <a href="<?= $baseUrl ?>/meus-pedidos" rel="nofollow" class="utility-link">Meus Pedidos</a>
+            <a href="<?= $baseUrl ?>/rastrear" rel="nofollow" class="utility-link">Rastrear</a>
             <?php
             $navExtensions = (isset($layoutData['nav_extensions']) && is_array($layoutData['nav_extensions']))
                 ? $layoutData['nav_extensions']
@@ -169,29 +169,29 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     </a>
                 <?php endforeach; ?>
                 <?php if ($customerLoggedId > 0): ?>
-                    <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" class="btn-desejos" title="Meus Pedidos (Pendentes, Pagos e Cancelados)">
+                    <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" rel="nofollow" class="btn-desejos" title="Meus Pedidos (Pendentes, Pagos e Cancelados)">
                         <span>📦</span>
                         <span class="btn-label-text">Meus Pedidos</span>
                     </a>
-                    <a href="<?= $baseUrl ?>/minha-conta" class="btn-desejos" title="Minha Conta e Endereço">
+                    <a href="<?= $baseUrl ?>/minha-conta" rel="nofollow" class="btn-desejos" title="Minha Conta e Endereço">
                         <span>👤</span>
                         <span class="btn-label-text"><?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Conta', ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
                 <?php else: ?>
-                    <a href="<?= $baseUrl ?>/meus-pedidos" class="btn-desejos" title="Acompanhar Meus Pedidos">
+                    <a href="<?= $baseUrl ?>/meus-pedidos" rel="nofollow" class="btn-desejos" title="Acompanhar Meus Pedidos">
                         <span>📦</span>
                         <span class="btn-label-text">Meus Pedidos</span>
                     </a>
-                    <a href="<?= $baseUrl ?>/cadastro" class="btn-desejos" title="Criar Conta Grátis">
+                    <a href="<?= $baseUrl ?>/cadastro" rel="nofollow" class="btn-desejos" title="Criar Conta Grátis">
                         <span>👤</span>
                         <span class="btn-label-text">Cadastrar</span>
                     </a>
-                    <a href="<?= $baseUrl ?>/entrar" class="btn-desejos" title="Acessar Minha Conta">
+                    <a href="<?= $baseUrl ?>/entrar" rel="nofollow" class="btn-desejos" title="Acessar Minha Conta">
                         <span>🔐</span>
                         <span class="btn-label-text">Acessar</span>
                     </a>
                 <?php endif; ?>
-                <a href="<?= $baseUrl ?>/carrinho" class="btn-desejos" title="Meu Carrinho de Compras" style="position: relative;">
+                <a href="<?= $baseUrl ?>/carrinho" rel="nofollow" class="btn-desejos" title="Meu Carrinho de Compras" style="position: relative;">
                     <span>🛒</span>
                     <span class="btn-label-text">Carrinho</span>
                     <span id="headerCartBadge" class="header-cart-badge" style="display: none;">0</span>
@@ -272,20 +272,20 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
         </div>
         <div class="drawer-account-grid">
             <a href="<?= $baseUrl ?>/loja" class="drawer-action-btn primary">🛍️ Ver Loja Oficial</a>
-            <a href="<?= $baseUrl ?>/carrinho" class="drawer-action-btn">🛒 Meu Carrinho <span id="drawerCartBadge" class="header-cart-badge" style="display: none; margin-left: 4px;">0</span></a>
-            <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" class="drawer-action-btn">📦 Meus Pedidos</a>
+            <a href="<?= $baseUrl ?>/carrinho" rel="nofollow" class="drawer-action-btn">🛒 Meu Carrinho <span id="drawerCartBadge" class="header-cart-badge" style="display: none; margin-left: 4px;">0</span></a>
+            <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" rel="nofollow" class="drawer-action-btn">📦 Meus Pedidos</a>
             <?php if ($customerLoggedId > 0): ?>
-                <a href="<?= $baseUrl ?>/minha-conta" class="drawer-action-btn">👤 <?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Minha Conta', ENT_QUOTES, 'UTF-8') ?></a>
+                <a href="<?= $baseUrl ?>/minha-conta" rel="nofollow" class="drawer-action-btn">👤 <?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Minha Conta', ENT_QUOTES, 'UTF-8') ?></a>
                 <form method="POST" action="<?= $baseUrl ?>/sair" class="drawer-logout-form">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($headerCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <button type="submit" class="drawer-action-btn">🚪 Sair</button>
                 </form>
             <?php else: ?>
-                <a href="<?= $baseUrl ?>/cadastro" class="drawer-action-btn">👤 Cadastrar</a>
-                <a href="<?= $baseUrl ?>/entrar" class="drawer-action-btn">🔐 Acessar</a>
+                <a href="<?= $baseUrl ?>/cadastro" rel="nofollow" class="drawer-action-btn">👤 Cadastrar</a>
+                <a href="<?= $baseUrl ?>/entrar" rel="nofollow" class="drawer-action-btn">🔐 Acessar</a>
             <?php endif; ?>
             <a href="<?= $baseUrl ?>/#desejos" class="drawer-action-btn">✨ Desejos</a>
-            <a href="<?= $baseUrl ?>/rastrear" class="drawer-action-btn">📦 Rastrear</a>
+            <a href="<?= $baseUrl ?>/rastrear" rel="nofollow" class="drawer-action-btn">📦 Rastrear</a>
             <?php
             foreach ($navExtensions as $navExt):
                 if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) {

@@ -27,13 +27,16 @@ $currentCat = trim((string)($layoutData['current_cat'] ?? ($_GET['cat'] ?? '')))
 $currentQ = trim((string)($layoutData['current_q'] ?? ($_GET['q'] ?? '')));
 $currentSort = trim((string)($layoutData['current_sort'] ?? ($_GET['sort'] ?? '')));
 
-$canonicalUrl = rtrim($originUrl, '/') . ($requestPath === '/' ? '' : $requestPath);
-if ($currentCat !== '') {
-    $canonicalUrl .= '?cat=' . rawurlencode($currentCat);
+$existingCanonical = method_exists($seo, 'getCanonical') ? trim((string)$seo->getCanonical()) : '';
+if ($existingCanonical === '') {
+    $canonicalUrl = rtrim($originUrl, '/') . ($requestPath === '/' ? '' : $requestPath);
+    if ($currentCat !== '' && $requestPath === '/loja') {
+        $canonicalUrl .= '?cat=' . rawurlencode($currentCat);
+    }
+    $seo->setCanonical($canonicalUrl);
 }
 
-$seo->setCanonical($canonicalUrl)
-    ->setFavicon($baseUrl . '/assets/img/site-home/logo-lampada.svg')
+$seo->setFavicon($baseUrl . '/assets/img/site-home/logo-lampada.svg')
     ->addMeta('theme-color', '#06090e');
 
 if ($currentQ !== '' || $currentSort !== '') {
