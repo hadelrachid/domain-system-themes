@@ -194,10 +194,10 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $f
             <div class="home-card-actions">
                 <a href="<?= htmlspecialchars($productUrl, ENT_QUOTES, 'UTF-8') ?>" class="home-btn-details">
                     <span>🔍</span>
-                    <span>Ver Detalhes</span>
+                    <span><?= htmlspecialchars($homeTr('product.view_details', 'Ver Detalhes'), ENT_QUOTES, 'UTF-8') ?></span>
                 </a>
                 <a href="<?= htmlspecialchars($checkoutUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" class="home-btn-buy">
-                    Comprar ➔
+                    <?= htmlspecialchars($homeTr('product.buy_now', 'Comprar'), ENT_QUOTES, 'UTF-8') ?> ➔
                 </a>
             </div>
         </div>

@@ -45,10 +45,12 @@ $ftr = static fn (string $k, string $fb): string => $fTFn !== null ? (string)$fT
                 </ul>
             </div>
 
-            <!-- Col 3: Categorias em Alta (acompanha departamentos habilitados no DomainDrop) -->
+            <!-- Col 3: Categorias em Alta (recebe via contrato theme.layout.data) -->
             <?php
-            $footerDepartments = [];
-            if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService::class)) {
+            $footerDepartments = (isset($layoutData['visible_departments']) && is_array($layoutData['visible_departments']))
+                ? array_slice($layoutData['visible_departments'], 0, 4)
+                : [];
+            if ($footerDepartments === [] && class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService::class)) {
                 try {
                     $footerDepartments = array_slice(
                         (new \DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService())->getVisibleDepartments(),

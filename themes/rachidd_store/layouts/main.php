@@ -51,9 +51,10 @@ $defaultOgImageAbs = $assetOrigin . '/assets/img/og-default.jpg';
 $hasSocialCard = method_exists($seo, 'hasSocialCard') ? (bool)$seo->hasSocialCard() : false;
 if (!$hasSocialCard) {
     $currentDesc = method_exists($seo, 'getDescription') ? (string)$seo->getDescription() : '';
+    $ogLocale = str_replace('-', '_', (string)(($layoutData['i18n']['locale'] ?? '') ?: 'pt-BR'));
     $seo->setSocialCard([
         'type'         => 'website',
-        'locale'       => 'pt_BR',
+        'locale'       => $ogLocale,
         'site_name'    => 'RachidD.com',
         'title'        => $seo->getTitle(),
         'description'  => $currentDesc !== '' ? $currentDesc : 'Produtos selecionados com curadoria especializada na RachidD.com. Envio rastreado Brasil e Global e pagamento protegido.',
@@ -119,7 +120,7 @@ $dsI18nJs = [
 <html lang="<?= htmlspecialchars($htmlLang, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <script>
-        window.DS_I18N = <?= json_encode($dsI18nJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        window.DS_I18N = <?= json_encode($dsI18nJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         window.DS_FORMAT_BRL = function(brlVal, overrideCur) {
             var cfg = window.DS_I18N || { currency: 'BRL', symbol: 'R$', locale: 'pt-BR', rateFromBrl: 1, ratesFromBrl: { BRL: 1 } };
             var cur = String(overrideCur || cfg.currency || 'BRL').toUpperCase();
@@ -137,7 +138,7 @@ $dsI18nJs = [
             }
             return 'R$ ' + amount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         };
-        window.DS_SET_CURRENCY = function(curCode) {
+        window.DS_SET_CURRENCY = function(curCode, skipFetch) {
             var cur = String(curCode || 'BRL').toUpperCase();
             var cfg = window.DS_I18N || {};
             var rates = cfg.ratesFromBrl || { BRL: 1 };
@@ -158,7 +159,7 @@ $dsI18nJs = [
             var hdr = document.getElementById('dsHeaderCurLabel');
             if (hdr) hdr.textContent = cur + ' (' + cfg.symbol + ')';
 
-            if (cfg.switchUrl && typeof fetch === 'function') {
+            if (!skipFetch && cfg.switchUrl && typeof fetch === 'function') {
                 fetch(cfg.switchUrl + '?currency=' + encodeURIComponent(cur), {
                     method: 'GET',
                     credentials: 'same-origin',

@@ -1,5 +1,5 @@
 {
-    "updated_at": "2026-12-16T21:48:03+00:00",
+    "updated_at": "2026-12-16T22:01:40+00:00",
     "repository": "https://github.com/hadelrachid/domain-system-themes",
     "themes": {
         "dropstore_theme": {
@@ -15,7 +15,7 @@
         "rachidd_store": {
             "name": "rachidd_store",
             "title": "RachidD Store - Curadoria Inteligente & Ofertas",
-            "version": "1.0.34",
+            "version": "1.0.35",
             "author": "Rachid",
             "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
             "download_url": "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/rachidd_store.zip",

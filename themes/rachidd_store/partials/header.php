@@ -79,7 +79,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             $enabledCurs = ($i18nData !== null && is_array($i18nData['enabled_currencies'] ?? null))
                 ? array_map('strtoupper', array_map('strval', $i18nData['enabled_currencies']))
                 : ['BRL', 'EUR', 'USD'];
-            $currentReqUri = $safeNavUrl((string)($layoutData['request_path'] ?? ($_SERVER['REQUEST_URI'] ?? '/'))) ?: '/';
+            $currentReqUri = $safeNavUrl((string)($_SERVER['REQUEST_URI'] ?? ($layoutData['request_path'] ?? '/'))) ?: '/';
             $allI18nOpts = [
                 'BRL' => ['loc' => 'pt-BR', 'cur' => 'BRL', 'lbl' => '🇧🇷 PT • BRL (R$)'],
                 'EUR' => ['loc' => 'es-ES', 'cur' => 'EUR', 'lbl' => '🇪🇸 ES • EUR (€)'],
@@ -104,7 +104,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                             $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
                             $isOptActive = ($activeCur === $opt['cur']);
                         ?>
-                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" onclick="if(window.DS_SET_CURRENCY){window.DS_SET_CURRENCY('<?= htmlspecialchars($opt['cur'], ENT_QUOTES, 'UTF-8') ?>');}" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
+                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" onclick="if(window.DS_SET_CURRENCY){window.DS_SET_CURRENCY('<?= htmlspecialchars($opt['cur'], ENT_QUOTES, 'UTF-8') ?>', true);}" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
                                 <?= htmlspecialchars($opt['lbl'], ENT_QUOTES, 'UTF-8') ?>
                             </a>
                         <?php endforeach; ?>
