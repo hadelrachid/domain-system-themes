@@ -102,10 +102,36 @@ $seo->enqueueCss($themeDir . '/assets/css/hero-stars.css')
     ->enqueueJs($themeDir . '/assets/js/theme-rachidd.js');
 
 $googleFontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@600;700&display=optional';
+$i18nCtx = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : [];
+$htmlLang = is_string($i18nCtx['locale'] ?? null) && trim($i18nCtx['locale']) !== '' ? trim($i18nCtx['locale']) : 'pt-BR';
+$dsI18nJs = [
+    'locale'      => $htmlLang,
+    'currency'    => strtoupper((string)($i18nCtx['currency'] ?? 'BRL')),
+    'symbol'      => (string)($i18nCtx['currency_symbol'] ?? 'R$'),
+    'rateFromBrl' => (float)($i18nCtx['rate_from_brl'] ?? 1.0),
+];
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="<?= htmlspecialchars($htmlLang, ENT_QUOTES, 'UTF-8') ?>">
 <head>
+    <script>
+        window.DS_I18N = <?= json_encode($dsI18nJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        window.DS_FORMAT_BRL = function(brlVal) {
+            var cfg = window.DS_I18N || { currency: 'BRL', symbol: 'R$', locale: 'pt-BR', rateFromBrl: 1 };
+            var amount = (parseFloat(brlVal) || 0) * (parseFloat(cfg.rateFromBrl) || 1);
+            var cur = String(cfg.currency || 'BRL').toUpperCase();
+            if (cur === 'EUR') {
+                return amount.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+            }
+            if (cur === 'USD') {
+                return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            if (cur === 'GBP') {
+                return '£' + amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            return 'R$ ' + amount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+    </script>
     <!-- Google Tag (GTM-M7G6LHQM) -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7G6LHQM"></script>
     <script>

@@ -69,6 +69,10 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                 return '';
             };
             $i18nData = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : null;
+            $tFn = ($i18nData !== null && is_callable($i18nData['t'] ?? null)) ? $i18nData['t'] : null;
+            $tr = static function (string $key, string $fallback) use ($tFn): string {
+                return $tFn !== null ? (string)$tFn($key, [], $fallback) : $fallback;
+            };
             $activeCur = $i18nData !== null ? strtoupper((string)($i18nData['currency'] ?? 'BRL')) : 'BRL';
             $activeSym = $i18nData !== null ? (string)($i18nData['currency_symbol'] ?? 'R$') : 'R$';
             $switchUrl = $i18nData !== null ? $safeNavUrl((string)($i18nData['switch_url'] ?? '/i18n/switch')) : '';
@@ -112,8 +116,8 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     <span style="color: #fff; font-weight: 600;"><?= htmlspecialchars($activeCur . ' (' . $activeSym . ')', ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             <?php endif; ?>
-            <a href="<?= $baseUrl ?>/meus-pedidos" rel="nofollow" class="utility-link">Meus Pedidos</a>
-            <a href="<?= $baseUrl ?>/rastrear" rel="nofollow" class="utility-link">Rastrear</a>
+            <a href="<?= $baseUrl ?>/meus-pedidos" rel="nofollow" class="utility-link"><?= htmlspecialchars($tr('nav.orders', 'Meus Pedidos'), ENT_QUOTES, 'UTF-8') ?></a>
+            <a href="<?= $baseUrl ?>/rastrear" rel="nofollow" class="utility-link"><?= htmlspecialchars($tr('nav.track', 'Rastrear'), ENT_QUOTES, 'UTF-8') ?></a>
             <?php
             $navExtensions = (isset($layoutData['nav_extensions']) && is_array($layoutData['nav_extensions']))
                 ? $layoutData['nav_extensions']
@@ -148,7 +152,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
             <div class="header-actions">
                 <a href="<?= $baseUrl ?>/#desejos" class="btn-desejos">
                     <span>✨</span>
-                    <span class="btn-label-text">Desejos do Dia</span>
+                    <span class="btn-label-text"><?= htmlspecialchars($tr('nav.wishes', 'Desejos do Dia'), ENT_QUOTES, 'UTF-8') ?></span>
                 </a>
                 <?php
                 foreach ($navExtensions as $navExt):
@@ -169,36 +173,36 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                     </a>
                 <?php endforeach; ?>
                 <?php if ($customerLoggedId > 0): ?>
-                    <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" rel="nofollow" class="btn-desejos" title="Meus Pedidos (Pendentes, Pagos e Cancelados)">
+                    <a href="<?= $baseUrl ?>/meus-pedidos#meus-pedidos" rel="nofollow" class="btn-desejos" title="<?= htmlspecialchars($tr('nav.orders', 'Meus Pedidos'), ENT_QUOTES, 'UTF-8') ?>">
                         <span>📦</span>
-                        <span class="btn-label-text">Meus Pedidos</span>
+                        <span class="btn-label-text"><?= htmlspecialchars($tr('nav.orders', 'Meus Pedidos'), ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
-                    <a href="<?= $baseUrl ?>/minha-conta" rel="nofollow" class="btn-desejos" title="Minha Conta e Endereço">
+                    <a href="<?= $baseUrl ?>/minha-conta" rel="nofollow" class="btn-desejos" title="<?= htmlspecialchars($tr('nav.account', 'Minha Conta'), ENT_QUOTES, 'UTF-8') ?>">
                         <span>👤</span>
-                        <span class="btn-label-text"><?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: 'Conta', ENT_QUOTES, 'UTF-8') ?></span>
+                        <span class="btn-label-text"><?= htmlspecialchars(explode(' ', trim($customerLoggedName))[0] ?: $tr('nav.account', 'Conta'), ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
                 <?php else: ?>
-                    <a href="<?= $baseUrl ?>/meus-pedidos" rel="nofollow" class="btn-desejos" title="Acompanhar Meus Pedidos">
+                    <a href="<?= $baseUrl ?>/meus-pedidos" rel="nofollow" class="btn-desejos" title="<?= htmlspecialchars($tr('nav.orders', 'Meus Pedidos'), ENT_QUOTES, 'UTF-8') ?>">
                         <span>📦</span>
-                        <span class="btn-label-text">Meus Pedidos</span>
+                        <span class="btn-label-text"><?= htmlspecialchars($tr('nav.orders', 'Meus Pedidos'), ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
-                    <a href="<?= $baseUrl ?>/cadastro" rel="nofollow" class="btn-desejos" title="Criar Conta Grátis">
+                    <a href="<?= $baseUrl ?>/cadastro" rel="nofollow" class="btn-desejos" title="<?= htmlspecialchars($tr('nav.register', 'Cadastrar'), ENT_QUOTES, 'UTF-8') ?>">
                         <span>👤</span>
-                        <span class="btn-label-text">Cadastrar</span>
+                        <span class="btn-label-text"><?= htmlspecialchars($tr('nav.register', 'Cadastrar'), ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
-                    <a href="<?= $baseUrl ?>/entrar" rel="nofollow" class="btn-desejos" title="Acessar Minha Conta">
+                    <a href="<?= $baseUrl ?>/entrar" rel="nofollow" class="btn-desejos" title="<?= htmlspecialchars($tr('nav.login', 'Acessar'), ENT_QUOTES, 'UTF-8') ?>">
                         <span>🔐</span>
-                        <span class="btn-label-text">Acessar</span>
+                        <span class="btn-label-text"><?= htmlspecialchars($tr('nav.login', 'Acessar'), ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
                 <?php endif; ?>
-                <a href="<?= $baseUrl ?>/carrinho" rel="nofollow" class="btn-desejos" title="Meu Carrinho de Compras" style="position: relative;">
+                <a href="<?= $baseUrl ?>/carrinho" rel="nofollow" class="btn-desejos" title="<?= htmlspecialchars($tr('nav.cart', 'Carrinho'), ENT_QUOTES, 'UTF-8') ?>" style="position: relative;">
                     <span>🛒</span>
-                    <span class="btn-label-text">Carrinho</span>
+                    <span class="btn-label-text"><?= htmlspecialchars($tr('nav.cart', 'Carrinho'), ENT_QUOTES, 'UTF-8') ?></span>
                     <span id="headerCartBadge" class="header-cart-badge" style="display: none;">0</span>
                 </a>
                 <a href="<?= $baseUrl ?>/loja" class="btn-loja">
                     <span>🛍️</span>
-                    <span class="btn-label-text">Ver Loja</span>
+                    <span class="btn-label-text"><?= htmlspecialchars($tr('nav.store', 'Ver Loja'), ENT_QUOTES, 'UTF-8') ?></span>
                 </a>
             </div>
 
@@ -212,10 +216,10 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
         <!-- Row 2: Barra de Busca Oficial Ampla e Responsiva (Sem encurtamento!) -->
         <div class="header-search-row">
             <form action="<?= $baseUrl ?>/loja" method="GET" class="header-search-form">
-                <input type="text" name="q" value="<?= htmlspecialchars($currentQ) ?>" placeholder="O que o Gênio pode encontrar para você hoje? Digite o produto..." class="header-search-input">
+                <input type="text" name="q" value="<?= htmlspecialchars($currentQ) ?>" placeholder="<?= htmlspecialchars($tr('search.placeholder', 'O que o Gênio pode encontrar para você hoje? Digite o produto...'), ENT_QUOTES, 'UTF-8') ?>" class="header-search-input">
                 <button type="submit" class="header-search-btn">
                     <span>🔍</span>
-                    <span>Buscar</span>
+                    <span><?= htmlspecialchars($tr('search.button', 'Buscar'), ENT_QUOTES, 'UTF-8') ?></span>
                 </button>
             </form>
         </div>

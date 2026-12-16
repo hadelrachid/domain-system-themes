@@ -62,7 +62,17 @@ $homeCatalogCards = array_key_exists('catalog_cards', $storefront) && is_array($
 $homeCycleInfo = is_array($storefront['cycle'] ?? null) ? $storefront['cycle'] : [];
 $storefrontState = (string)($storefront['state'] ?? (($homeCards === [] && $homeCatalogCards === []) ? 'empty' : 'ok'));
 
-$renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag): string {
+$homeI18n = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : [];
+$homeFmtFn = is_callable($homeI18n['format_money'] ?? null) ? $homeI18n['format_money'] : null;
+$homeTFn = is_callable($homeI18n['t'] ?? null) ? $homeI18n['t'] : null;
+$formatHomeMoney = static function (float $brl) use ($homeFmtFn): string {
+    return $homeFmtFn !== null ? (string)$homeFmtFn($brl) : ('R$ ' . number_format($brl, 2, ',', '.'));
+};
+$homeTr = static function (string $key, string $fallback) use ($homeTFn): string {
+    return $homeTFn !== null ? (string)$homeTFn($key, [], $fallback) : $fallback;
+};
+
+$renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $formatHomeMoney, $homeTr): string {
     $productUrl = (string)($card['url'] ?? ($baseUrl . '/produto/' . (int)($card['id'] ?? 0)));
     $checkoutUrl = (string)($card['checkout_url'] ?? ($baseUrl . '/checkout/produto/' . (int)($card['id'] ?? 0)));
     $cardTitle = (string)($card['title'] ?? '');
@@ -141,30 +151,30 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag): s
                 <div style="margin-bottom: 14px;">
                     <?php if ($wasPriceBrl !== null && $wasPriceBrl > $priceBrl): ?>
                         <div style="font-size: 12px; color: #94a3b8;">
-                            <s class="price-was">R$ <?= number_format($wasPriceBrl, 2, ',', '.') ?></s>
+                            <s class="price-was"><?= htmlspecialchars($formatHomeMoney($wasPriceBrl), ENT_QUOTES, 'UTF-8') ?></s>
                         </div>
                     <?php endif; ?>
                     <div style="font-size: 20px; font-weight: 700; color: #5cd67d; font-family: monospace;">
-                        R$ <?= number_format($priceBrl, 2, ',', '.') ?>
+                        <?= htmlspecialchars($formatHomeMoney($priceBrl), ENT_QUOTES, 'UTF-8') ?>
                     </div>
                     <div class="ship ship--<?= strtolower($origin) ?>" style="font-size: 12px; color: <?= $isNational ? '#4ade80' : ($origin === 'CN' ? '#F0D060' : '#94a3b8') ?>; margin-top: 4px; font-weight: <?= $isNational ? '600' : 'normal' ?>; display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
                         <?php if ($origin === 'BR'): ?>
                             <?= $renderBrFlag(15, 10) ?>
                             <span>Estoque no Brasil</span>
                             <?php if ($shippingBrl !== null && $shippingBrl > 0): ?>
-                                <span>• Frete R$ <?= number_format($shippingBrl, 2, ',', '.') ?></span>
+                                <span>• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete') . ' ' . $formatHomeMoney($shippingBrl), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php elseif ($freeShipping === true): ?>
-                                <span>• Frete Grátis</span>
+                                <span>• <?= htmlspecialchars($homeTr('product.free_shipping', 'Frete Grátis'), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php endif; ?>
                             <?php if ($deliveryEstimate !== null): ?>
                                 <span>• <?= htmlspecialchars($deliveryEstimate, ENT_QUOTES, 'UTF-8') ?></span>
                             <?php endif; ?>
                         <?php elseif ($origin === 'CN'): ?>
-                            <span>Envio Internacional Rastreado</span>
+                            <span><?= htmlspecialchars($homeTr('shipping.tracked', 'Envio Internacional Rastreado'), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php if ($shippingBrl !== null && $shippingBrl > 0): ?>
-                                <span>• Frete R$ <?= number_format($shippingBrl, 2, ',', '.') ?></span>
+                                <span>• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete') . ' ' . $formatHomeMoney($shippingBrl), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php elseif ($freeShipping === true): ?>
-                                <span>• Frete Grátis</span>
+                                <span>• <?= htmlspecialchars($homeTr('product.free_shipping', 'Frete Grátis'), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php endif; ?>
                             <?php if ($deliveryEstimate !== null): ?>
                                 <span>• <?= htmlspecialchars($deliveryEstimate, ENT_QUOTES, 'UTF-8') ?></span>
