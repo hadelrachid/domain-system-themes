@@ -95,7 +95,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                 <details style="position: relative; display: inline-block;">
                     <summary style="list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.06); padding: 2px 9px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.35); color: #fff; font-weight: 600;" title="Alterar Idioma e Moeda">
                         <span>🌐</span>
-                        <span><?= htmlspecialchars($activeCur . ' (' . $activeSym . ')', ENT_QUOTES, 'UTF-8') ?></span>
+                        <span id="dsHeaderCurLabel"><?= htmlspecialchars($activeCur . ' (' . $activeSym . ')', ENT_QUOTES, 'UTF-8') ?></span>
                         <span style="font-size: 10px; opacity: 0.8;">▾</span>
                     </summary>
                     <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 175px; background: #141a24; border: 1px solid rgba(212,175,55,0.4); border-radius: 10px; padding: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.45); z-index: 9999; display: grid; gap: 4px;">
@@ -104,7 +104,7 @@ if (!is_array($visibleDepartments) || $visibleDepartments === []) {
                             $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
                             $isOptActive = ($activeCur === $opt['cur']);
                         ?>
-                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
+                            <a href="<?= htmlspecialchars($optUrl, ENT_QUOTES, 'UTF-8') ?>" rel="nofollow" onclick="if(window.DS_SET_CURRENCY){window.DS_SET_CURRENCY('<?= htmlspecialchars($opt['cur'], ENT_QUOTES, 'UTF-8') ?>');}" style="display: block; padding: 6px 10px; border-radius: 7px; text-decoration: none; font-size: 12px; font-weight: 700; color: <?= $isOptActive ? '#0b0f17' : '#e2e8f0' ?>; background: <?= $isOptActive ? '#D4AF37' : 'transparent' ?>;">
                                 <?= htmlspecialchars($opt['lbl'], ENT_QUOTES, 'UTF-8') ?>
                             </a>
                         <?php endforeach; ?>

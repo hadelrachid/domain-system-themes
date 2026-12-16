@@ -105,10 +105,14 @@ $googleFontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;
 $i18nCtx = (isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : [];
 $htmlLang = is_string($i18nCtx['locale'] ?? null) && trim($i18nCtx['locale']) !== '' ? trim($i18nCtx['locale']) : 'pt-BR';
 $dsI18nJs = [
-    'locale'      => $htmlLang,
-    'currency'    => strtoupper((string)($i18nCtx['currency'] ?? 'BRL')),
-    'symbol'      => (string)($i18nCtx['currency_symbol'] ?? 'R$'),
-    'rateFromBrl' => (float)($i18nCtx['rate_from_brl'] ?? 1.0),
+    'locale'       => $htmlLang,
+    'currency'     => strtoupper((string)($i18nCtx['currency'] ?? 'BRL')),
+    'symbol'       => (string)($i18nCtx['currency_symbol'] ?? 'R$'),
+    'rateFromBrl'  => (float)($i18nCtx['rate_from_brl'] ?? 1.0),
+    'ratesFromBrl' => is_array($i18nCtx['rates_from_brl'] ?? null)
+        ? $i18nCtx['rates_from_brl']
+        : ['BRL' => 1.0, 'EUR' => 0.16, 'USD' => 0.17, 'GBP' => 0.14],
+    'switchUrl'    => $baseUrl . (string)($i18nCtx['switch_url'] ?? '/i18n/switch'),
 ];
 ?>
 <!DOCTYPE html>
@@ -116,10 +120,12 @@ $dsI18nJs = [
 <head>
     <script>
         window.DS_I18N = <?= json_encode($dsI18nJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
-        window.DS_FORMAT_BRL = function(brlVal) {
-            var cfg = window.DS_I18N || { currency: 'BRL', symbol: 'R$', locale: 'pt-BR', rateFromBrl: 1 };
-            var amount = (parseFloat(brlVal) || 0) * (parseFloat(cfg.rateFromBrl) || 1);
-            var cur = String(cfg.currency || 'BRL').toUpperCase();
+        window.DS_FORMAT_BRL = function(brlVal, overrideCur) {
+            var cfg = window.DS_I18N || { currency: 'BRL', symbol: 'R$', locale: 'pt-BR', rateFromBrl: 1, ratesFromBrl: { BRL: 1 } };
+            var cur = String(overrideCur || cfg.currency || 'BRL').toUpperCase();
+            var rates = cfg.ratesFromBrl || {};
+            var rate = parseFloat(rates[cur]) || (cur === String(cfg.currency || 'BRL').toUpperCase() ? (parseFloat(cfg.rateFromBrl) || 1) : 1);
+            var amount = (parseFloat(brlVal) || 0) * rate;
             if (cur === 'EUR') {
                 return amount.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
             }
@@ -130,6 +136,35 @@ $dsI18nJs = [
                 return '£' + amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             }
             return 'R$ ' + amount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+        window.DS_SET_CURRENCY = function(curCode) {
+            var cur = String(curCode || 'BRL').toUpperCase();
+            var cfg = window.DS_I18N || {};
+            var rates = cfg.ratesFromBrl || { BRL: 1 };
+            var symMap = { BRL: 'R$', EUR: '€', USD: '$', GBP: '£' };
+            cfg.currency = cur;
+            cfg.symbol = symMap[cur] || cur;
+            cfg.rateFromBrl = parseFloat(rates[cur]) || 1;
+            window.DS_I18N = cfg;
+
+            document.querySelectorAll('[data-price-brl]').forEach(function(el) {
+                var brl = parseFloat(el.getAttribute('data-price-brl') || '0');
+                var prefix = el.getAttribute('data-price-prefix') || '';
+                el.textContent = prefix + window.DS_FORMAT_BRL(brl, cur);
+            });
+            document.querySelectorAll('.ds-card-cur-select').forEach(function(sel) {
+                if (sel.value !== cur) sel.value = cur;
+            });
+            var hdr = document.getElementById('dsHeaderCurLabel');
+            if (hdr) hdr.textContent = cur + ' (' + cfg.symbol + ')';
+
+            if (cfg.switchUrl && typeof fetch === 'function') {
+                fetch(cfg.switchUrl + '?currency=' + encodeURIComponent(cur), {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                }).catch(function() {});
+            }
         };
     </script>
     <!-- Google Tag (GTM-M7G6LHQM) -->

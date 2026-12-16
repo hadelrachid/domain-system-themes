@@ -76,7 +76,9 @@ $homeTr = static function (string $key, string $fallback) use ($homeTFn): string
     return $homeTFn !== null ? (string)$homeTFn($key, [], $fallback) : $fallback;
 };
 
-$renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $formatHomeMoney, $homeTr): string {
+$homeActiveCur = strtoupper((string)($homeI18n['currency'] ?? 'BRL'));
+
+$renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $formatHomeMoney, $homeTr, $homeActiveCur): string {
     $productUrl = (string)($card['url'] ?? ($baseUrl . '/produto/' . (int)($card['id'] ?? 0)));
     $checkoutUrl = (string)($card['checkout_url'] ?? ($baseUrl . '/checkout/produto/' . (int)($card['id'] ?? 0)));
     $cardTitle = (string)($card['title'] ?? '');
@@ -155,10 +157,10 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $f
                 <div style="margin-bottom: 14px;">
                     <?php if ($wasPriceBrl !== null && $wasPriceBrl > $priceBrl): ?>
                         <div style="font-size: 12px; color: #94a3b8;">
-                            <s class="price-was"><?= htmlspecialchars($formatHomeMoney($wasPriceBrl), ENT_QUOTES, 'UTF-8') ?></s>
+                            <s class="price-was" data-price-brl="<?= htmlspecialchars((string)$wasPriceBrl, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($formatHomeMoney($wasPriceBrl), ENT_QUOTES, 'UTF-8') ?></s>
                         </div>
                     <?php endif; ?>
-                    <div style="font-size: 20px; font-weight: 700; color: #5cd67d; font-family: monospace;">
+                    <div style="font-size: 20px; font-weight: 700; color: #5cd67d; font-family: monospace;" data-price-brl="<?= htmlspecialchars((string)$priceBrl, ENT_QUOTES, 'UTF-8') ?>">
                         <?= htmlspecialchars($formatHomeMoney($priceBrl), ENT_QUOTES, 'UTF-8') ?>
                     </div>
                     <div class="ship ship--<?= strtolower($origin) ?>" style="font-size: 12px; color: <?= $isNational ? '#4ade80' : ($origin === 'CN' ? '#F0D060' : '#94a3b8') ?>; margin-top: 4px; font-weight: <?= $isNational ? '600' : 'normal' ?>; display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
@@ -166,7 +168,7 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $f
                             <?= $renderBrFlag(15, 10) ?>
                             <span>Estoque no Brasil</span>
                             <?php if ($shippingBrl !== null && $shippingBrl > 0): ?>
-                                <span>• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete') . ' ' . $formatHomeMoney($shippingBrl), ENT_QUOTES, 'UTF-8') ?></span>
+                                <span data-price-brl="<?= htmlspecialchars((string)$shippingBrl, ENT_QUOTES, 'UTF-8') ?>" data-price-prefix="• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete'), ENT_QUOTES, 'UTF-8') ?> ">• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete') . ' ' . $formatHomeMoney($shippingBrl), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php elseif ($freeShipping === true): ?>
                                 <span>• <?= htmlspecialchars($homeTr('product.free_shipping', 'Frete Grátis'), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php endif; ?>
@@ -176,7 +178,7 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $f
                         <?php elseif ($origin === 'CN'): ?>
                             <span><?= htmlspecialchars($homeTr('shipping.tracked', 'Envio Internacional Rastreado'), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php if ($shippingBrl !== null && $shippingBrl > 0): ?>
-                                <span>• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete') . ' ' . $formatHomeMoney($shippingBrl), ENT_QUOTES, 'UTF-8') ?></span>
+                                <span data-price-brl="<?= htmlspecialchars((string)$shippingBrl, ENT_QUOTES, 'UTF-8') ?>" data-price-prefix="• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete'), ENT_QUOTES, 'UTF-8') ?> ">• <?= htmlspecialchars($homeTr('product.shipping_fee', 'Frete') . ' ' . $formatHomeMoney($shippingBrl), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php elseif ($freeShipping === true): ?>
                                 <span>• <?= htmlspecialchars($homeTr('product.free_shipping', 'Frete Grátis'), ENT_QUOTES, 'UTF-8') ?></span>
                             <?php endif; ?>
