@@ -62,9 +62,11 @@ $homeCatalogCards = array_key_exists('catalog_cards', $storefront) && is_array($
 $homeCycleInfo = is_array($storefront['cycle'] ?? null) ? $storefront['cycle'] : [];
 $storefrontState = (string)($storefront['state'] ?? (($homeCards === [] && $homeCatalogCards === []) ? 'empty' : 'ok'));
 
-$homeI18n = (isset($i18n) && is_array($i18n))
-    ? $i18n
-    : ((isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : []);
+$homeI18n = (isset($homeData['i18n']) && is_array($homeData['i18n']))
+    ? $homeData['i18n']
+    : ((isset($i18n) && is_array($i18n))
+        ? $i18n
+        : ((isset($layoutData['i18n']) && is_array($layoutData['i18n'])) ? $layoutData['i18n'] : []));
 $homeFmtFn = is_callable($homeI18n['format_money'] ?? null) ? $homeI18n['format_money'] : null;
 $homeTFn = is_callable($homeI18n['t'] ?? null) ? $homeI18n['t'] : null;
 $formatHomeMoney = static function (float $brl) use ($homeFmtFn): string {
