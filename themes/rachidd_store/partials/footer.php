@@ -21,7 +21,7 @@ $baseUrl = isset($baseUrl) && is_string($baseUrl)
                     Loja online com curadoria especializada e logística integrada a fornecedores parceiros no Brasil e no exterior — produtos selecionados por reputação real, pagamento protegido em Reais e garantia total de entrega.
                 </p>
                 <div class="footer-contact" style="color: #D4AF37; font-weight: 700;">
-                    ✦ Atendimento: contato@rachidd.com
+                    ✦ Atendimento: <a href="mailto:contato@rachidd.com" style="color: #F0D060; text-decoration: none;">contato@rachidd.com</a>
                 </div>
             </div>
 
@@ -42,6 +42,7 @@ $ftr = static fn (string $k, string $fb): string => $fTFn !== null ? (string)$fT
                     <li><button type="button" class="footer-link-btn" data-cookie-settings>Preferências de Cookies</button></li>
                     <li><a href="<?= $baseUrl ?>/politica-de-envio"><?= htmlspecialchars($ftr('footer.shipping_policy', 'Política de Envio & Prazos'), ENT_QUOTES, 'UTF-8') ?></a></li>
                     <li><a href="<?= $baseUrl ?>/sobre"><?= htmlspecialchars($ftr('footer.about', 'Sobre a RachidD.com'), ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <li><a href="<?= $baseUrl ?>/sobre#contato"><?= htmlspecialchars($ftr('footer.contact', 'Contato & Suporte'), ENT_QUOTES, 'UTF-8') ?></a></li>
                 </ul>
             </div>
 

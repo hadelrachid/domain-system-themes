@@ -67,18 +67,56 @@ if (!$hasSocialCard) {
     ]);
 }
 
-// Schema.org Organization + WebSite (SearchAction) na Home e como fallback institucional
+// Schema.org Organization + OnlineStore + WebSite (SearchAction) na Home e como fallback institucional
 $hasJsonLd = method_exists($seo, 'hasJsonLd') ? (bool)$seo->hasJsonLd() : false;
 if (($requestPath === '/' || !$hasJsonLd) && $originUrl !== '') {
     $cleanOrigin = rtrim($originUrl, '/');
+    $postalAddress = [
+        '@type'           => 'PostalAddress',
+        'streetAddress'   => 'Rua Antonio Vaz Santoro, 84, Casa, Residencial Altos do Bosque',
+        'addressLocality' => 'São José dos Campos',
+        'addressRegion'   => 'SP',
+        'postalCode'      => '12239-853',
+        'addressCountry'  => 'BR',
+    ];
+    $sameAsProfiles = [
+        'https://github.com/hadelrachid/domain-system',
+    ];
     $seo->addJsonLd([
-        '@context' => 'https://schema.org',
-        '@type'    => 'Organization',
-        'name'     => 'RachidD.com',
-        'url'      => $cleanOrigin,
-        'logo'     => $defaultLogoAbs,
+        '@context'     => 'https://schema.org',
+        '@type'        => 'Organization',
+        'name'         => 'RachidD.com',
+        'legalName'    => '67.761.709 MAURA PEREIRA DE AZEVEDO',
+        'url'          => $cleanOrigin,
+        'logo'         => $defaultLogoAbs,
+        'description'  => 'Loja online com curadoria especializada, envio rastreado Brasil e Global e pagamento protegido.',
+        'email'        => 'contato@rachidd.com',
+        'taxID'        => '67.761.709/0001-80',
+        'address'      => $postalAddress,
+        'contactPoint' => [
+            '@type'             => 'ContactPoint',
+            'contactType'       => 'customer service',
+            'email'             => 'contato@rachidd.com',
+            'url'               => $cleanOrigin . '/sobre#contato',
+            'availableLanguage' => ['Portuguese', 'English', 'Spanish'],
+        ],
+        'sameAs'       => $sameAsProfiles,
     ]);
     if ($requestPath === '/') {
+        $seo->addJsonLd([
+            '@context'           => 'https://schema.org',
+            '@type'              => 'OnlineStore',
+            'name'               => 'RachidD.com',
+            'url'                => $cleanOrigin,
+            'logo'               => $defaultLogoAbs,
+            'image'              => $defaultOgImageAbs,
+            'email'              => 'contato@rachidd.com',
+            'priceRange'         => '$$',
+            'currenciesAccepted' => 'BRL, USD, EUR',
+            'paymentAccepted'    => 'Pix, Credit Card, Mercado Pago, Stripe, PayPal',
+            'address'            => $postalAddress,
+            'sameAs'             => $sameAsProfiles,
+        ]);
         $seo->addJsonLd([
             '@context'        => 'https://schema.org',
             '@type'           => 'WebSite',
