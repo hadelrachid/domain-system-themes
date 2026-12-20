@@ -41,6 +41,7 @@ $ftr = static fn (string $k, string $fb): string => $fTFn !== null ? (string)$fT
                     <li><a href="<?= $baseUrl ?>/privacidade"><?= htmlspecialchars($ftr('footer.privacy', 'Política de Privacidade'), ENT_QUOTES, 'UTF-8') ?></a></li>
                     <li><button type="button" class="footer-link-btn" data-cookie-settings>Preferências de Cookies</button></li>
                     <li><a href="<?= $baseUrl ?>/politica-de-envio"><?= htmlspecialchars($ftr('footer.shipping_policy', 'Política de Envio & Prazos'), ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <li><a href="<?= $baseUrl ?>/politica-de-devolucao"><?= htmlspecialchars($ftr('footer.return_policy', 'Política de Trocas & Devoluções'), ENT_QUOTES, 'UTF-8') ?></a></li>
                     <li><a href="<?= $baseUrl ?>/sobre"><?= htmlspecialchars($ftr('footer.about', 'Sobre a RachidD.com'), ENT_QUOTES, 'UTF-8') ?></a></li>
                     <li><a href="<?= $baseUrl ?>/sobre#contato"><?= htmlspecialchars($ftr('footer.contact', 'Contato & Suporte'), ENT_QUOTES, 'UTF-8') ?></a></li>
                 </ul>
@@ -81,6 +82,7 @@ $ftr = static fn (string $k, string $fb): string => $fTFn !== null ? (string)$fT
                         <li><a href="<?= $baseUrl ?>/loja?cat=<?= urlencode($fName) ?>"><?= htmlspecialchars($fName, ENT_QUOTES, 'UTF-8') ?></a></li>
                     <?php endforeach; ?>
                     <li><a href="<?= $baseUrl ?>/loja" class="footer-link-highlight"><?= htmlspecialchars($ftr('footer.full_catalog', 'Ver Catálogo Completo ➔'), ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <li><a href="<?= $baseUrl ?>/blog" class="footer-link-highlight"><?= htmlspecialchars($ftr('footer.blog_reviews', 'Blog, Reviews & Guias ➔'), ENT_QUOTES, 'UTF-8') ?></a></li>
                 </ul>
             </div>
 
