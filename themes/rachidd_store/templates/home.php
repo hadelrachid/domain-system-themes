@@ -233,7 +233,7 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $f
         </h1>
 
         <p style="font-size: 17px; color: #cbd5e1; max-width: 760px; margin: 0 auto 32px auto; line-height: 1.65;">
-            Selecionamos produtos de <strong>centros de distribuição parceiros no Brasil e no exterior</strong>, com código de rastreamento, pagamento seguro em Reais (Pix, Cartão, Stripe e PayPal) e <strong>suporte em português</strong>.
+            Selecionamos produtos de <strong>centros de distribuição parceiros no Brasil e no exterior</strong>, com código de rastreamento, pagamento seguro em Reais via Mercado Pago (Pix, Cartão de Crédito e Débito) e <strong>suporte em português</strong>.
         </p>
 
         <!-- CTA Buttons -->
@@ -264,7 +264,7 @@ $renderHomeCard = static function (array $card) use ($baseUrl, $renderBrFlag, $f
                 </div>
                 <div class="hero-trust-text">
                     <div class="hero-trust-title">Compra Protegida</div>
-                    <div class="hero-trust-sub">Pix, Cartão, Stripe &amp; PayPal</div>
+                    <div class="hero-trust-sub">Mercado Pago (Pix, Crédito &amp; Débito)</div>
                 </div>
             </div>
             <div class="hero-trust-card">
@@ -476,7 +476,7 @@ $homeCsrf = (string)($homeData['csrf_token'] ?? '');
                 <span style="font-size: 32px;">🔒</span>
                 <div>
                     <h3 style="color: #fff; margin: 0 0 4px 0; font-size: 15px; font-weight: 700;">Checkout Protegido</h3>
-                    <p style="color: #94a3b8; margin: 0; font-size: 12px;">Mercado Pago, Pix e PayPal</p>
+                    <p style="color: #94a3b8; margin: 0; font-size: 12px;">Mercado Pago (Pix, Crédito e Débito)</p>
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 18px; border-radius: 10px;">

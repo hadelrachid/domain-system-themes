@@ -22,7 +22,7 @@ $baseUrl = defined('BASE_URL') ? rtrim((string) BASE_URL, '/') : '';
             </div>
             <div class="rachidd-about-stat">
                 <strong>Compra Protegida</strong>
-                <span>Pagamentos criptografados via Pix, Cartão em até 12x, Mercado Pago, Stripe e PayPal.</span>
+                <span>Pagamentos criptografados via Pix, Cartão de Crédito (até 12x) e Débito pelo Mercado Pago.</span>
             </div>
             <div class="rachidd-about-stat">
                 <strong>Rastreamento Real</strong>

@@ -6,7 +6,7 @@ if (!empty($title)) {
     $seo->setTitle($title);
 } elseif ($seo->getTitle() === 'Domain System OS') {
     $seo->setTitle('RachidD.com | Curadoria Inteligente & Ofertas Selecionadas')
-        ->setDescription('Descubra produtos selecionados com curadoria especializada na RachidD.com. Envio direto de centros parceiros no Brasil e no exterior, rastreamento oficial e pagamento protegido com Pix, Cartão, Mercado Pago, Stripe e PayPal.');
+        ->setDescription('Descubra produtos selecionados com curadoria especializada na RachidD.com. Envio direto de centros parceiros no Brasil e no exterior, rastreamento oficial e pagamento protegido via Mercado Pago (Pix, Cartão de Crédito e Débito).');
 }
 
 $layoutData = (isset($layoutData) && is_array($layoutData)) ? $layoutData : [];
@@ -113,7 +113,7 @@ if (($requestPath === '/' || !$hasJsonLd) && $originUrl !== '') {
             'email'              => 'contato@rachidd.com',
             'priceRange'         => '$$',
             'currenciesAccepted' => 'BRL, USD, EUR',
-            'paymentAccepted'    => 'Pix, Credit Card, Mercado Pago, Stripe, PayPal',
+            'paymentAccepted'    => 'Pix, Credit Card, Debit Card, Mercado Pago',
             'address'            => $postalAddress,
             'sameAs'             => $sameAsProfiles,
         ]);

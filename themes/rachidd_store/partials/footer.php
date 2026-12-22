@@ -102,13 +102,7 @@ $ftr = static fn (string $k, string $fb): string => $fTFn !== null ? (string)$fT
                     <span class="footer-payment-logo-card" title="Mercado Pago">
                         <img src="<?= $baseUrl ?>/assets/img/payments/mercado-pago.png" alt="Mercado Pago" width="72" height="24" loading="lazy" decoding="async">
                     </span>
-                    <span class="footer-payment-logo-card" title="PayPal">
-                        <img src="<?= $baseUrl ?>/assets/img/payments/paypal.png" alt="PayPal" width="72" height="24" loading="lazy" decoding="async">
-                    </span>
-                    <span class="footer-payment-logo-card" title="Stripe">
-                        <img src="<?= $baseUrl ?>/assets/img/payments/stripe.png" alt="Stripe" width="72" height="24" loading="lazy" decoding="async">
-                    </span>
-                    <span style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0 10px; height: 32px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; box-sizing: border-box;">Crédito (12x) • Débito • Boleto</span>
+                    <span style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0 10px; height: 32px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; box-sizing: border-box;">PIX • Crédito (12x) • Débito</span>
                 </div>
                 <div style="font-size: 12px; color: #D4AF37;">
                     🛡️ Compra Protegida com Garantia de 7 Dias (CDC)
