@@ -31,9 +31,20 @@ $socialLabels = [
             <strong class="ds-footer-heading">Navegação</strong>
             <ul class="ds-footer-list">
                 <li><a href="<?= $esc($baseUrl) ?>/loja">Catálogo Completo</a></li>
+                <li><a href="<?= $esc($baseUrl) ?>/blog">Blog &amp; Guias</a></li>
                 <li><a href="<?= $esc($baseUrl) ?>/rastrear">Rastrear Pedido</a></li>
-                <li><a href="<?= $esc($baseUrl) ?>/politica-de-envio">Política de Envio</a></li>
                 <li><a href="<?= $esc($baseUrl) ?>/minha-conta">Minha Conta</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <strong class="ds-footer-heading">Institucional</strong>
+            <ul class="ds-footer-list">
+                <li><a href="<?= $esc($baseUrl) ?>/sobre">Sobre Nós</a></li>
+                <li><a href="<?= $esc($baseUrl) ?>/contato">Fale Conosco</a></li>
+                <li><a href="<?= $esc($baseUrl) ?>/privacidade">Política de Privacidade</a></li>
+                <li><a href="<?= $esc($baseUrl) ?>/termos">Termos de Uso</a></li>
+                <li><a href="<?= $esc($baseUrl) ?>/politica-de-envio">Política de Envio</a></li>
             </ul>
         </div>
 
