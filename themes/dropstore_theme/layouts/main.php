@@ -137,7 +137,7 @@ $seo->enqueueCss($themeDir . '/assets/css/dropstore.css')
             --ds-accent: <?= htmlspecialchars($accentColor, ENT_QUOTES, 'UTF-8') ?>;
         }
     </style>
-    <?= $seo->renderStyles() ?>
+    <?= $seo->renderCssTags() ?>
 </head>
 <body class="ds-body">
     <?php include $themeDir . '/partials/header.php'; ?>
@@ -147,6 +147,6 @@ $seo->enqueueCss($themeDir . '/assets/css/dropstore.css')
     </main>
 
     <?php include $themeDir . '/partials/footer.php'; ?>
-    <?= $seo->renderScripts() ?>
+    <?= $seo->renderJsTags() ?>
 </body>
 </html>
