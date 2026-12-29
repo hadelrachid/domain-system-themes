@@ -1,8 +1,9 @@
 {
     "name": "dropstore_theme",
     "title": "DropStore White-Label — Tema Genérico E-commerce & Dropshipping",
-    "version": "1.3.2",
+    "version": "1.3.3",
     "author": "Rachid",
+    "screenshot": "assets/banner.png",
     "flex_builder": true,
     "settings_url": "/admin/store-customizer",
     "settings_plugin": "store_customizer",
