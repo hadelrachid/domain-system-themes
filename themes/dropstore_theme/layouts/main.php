@@ -132,13 +132,13 @@ $enableAnimations = !array_key_exists('enable_card_animations', $brand) || !empt
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?= $seo->generateTags() ?>
+    <?= $seo->renderCssTags() ?>
     <style>
-        :root {
+        :root, html[data-theme="dark"] {
             --ds-primary: <?= htmlspecialchars($primaryColor, ENT_QUOTES, 'UTF-8') ?>;
             --ds-accent: <?= htmlspecialchars($accentColor, ENT_QUOTES, 'UTF-8') ?>;
         }
     </style>
-    <?= $seo->renderCssTags() ?>
 </head>
 <body class="ds-body">
     <?php include $themeDir . '/partials/header.php'; ?>
