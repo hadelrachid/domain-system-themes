@@ -71,6 +71,10 @@ body.ds-body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemF
 .ds-price-was { font-size: 12.5px; color: var(--ds-muted); text-decoration: line-through; }
 .ds-price-now { font-size: 18px; font-weight: 800; color: var(--ds-accent); }
 .ds-card-btn { display: block; text-align: center; background: var(--ds-primary); color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; }
+.ds-card-actions { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; margin-top: 6px; }
+.ds-card-btn-details { display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; background: transparent; border: 1px solid var(--ds-border); color: var(--ds-text); text-decoration: none; padding: 9px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
+.ds-card-btn-details:hover { border-color: var(--ds-accent); color: var(--ds-accent); }
+.ds-card-btn-buy { display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; background: var(--ds-accent); color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; }
 
 /* Animações suaves nos cards de Produtos e Blog (ativadas por padrão, configuráveis no Store Customizer) */
 html[data-animations="on"] .ds-product-card,
@@ -93,10 +97,12 @@ html[data-animations="on"] .ds-blog-card:hover .ds-blog-media img {
     transform: scale(1.06);
 }
 html[data-animations="on"] .ds-card-btn,
+html[data-animations="on"] .ds-card-btn-buy,
 html[data-animations="on"] .ds-hero-cta {
     transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 html[data-animations="on"] .ds-card-btn:hover,
+html[data-animations="on"] .ds-card-btn-buy:hover,
 html[data-animations="on"] .ds-hero-cta:hover {
     transform: translateY(-2px);
     filter: brightness(1.08);

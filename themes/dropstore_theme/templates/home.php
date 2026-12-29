@@ -62,6 +62,7 @@ $cards = is_array($storefront['cards'] ?? null) ? $storefront['cards'] : [];
                 <?php foreach ($cards as $card): ?>
                     <?php
                     $url = (string)($card['url'] ?? ($baseUrl . '/produto/' . (int)($card['id'] ?? 0)));
+                    $checkoutUrl = (string)($card['checkout_url'] ?? ($baseUrl . '/checkout/produto/' . (int)($card['id'] ?? 0)));
                     $cTitle = (string)($card['title'] ?? '');
                     $cImg = (string)($card['image'] ?? '');
                     $price = (float)($card['price_brl'] ?? 0.0);
@@ -93,7 +94,10 @@ $cards = is_array($storefront['cards'] ?? null) ? $storefront['cards'] : [];
                                 <?php endif; ?>
                                 <strong class="ds-price-now">R$ <?= number_format($price, 2, ',', '.') ?></strong>
                             </div>
-                            <a href="<?= $esc($url) ?>" class="ds-card-btn">Ver Produto</a>
+                            <div class="ds-card-actions">
+                                <a href="<?= $esc($url) ?>" class="ds-card-btn-details">🔍 Detalhes</a>
+                                <a href="<?= $esc($checkoutUrl) ?>" rel="nofollow" class="ds-card-btn-buy">Comprar ➔</a>
+                            </div>
                         </div>
                     </article>
                 <?php endforeach; ?>
