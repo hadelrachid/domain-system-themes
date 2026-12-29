@@ -117,9 +117,10 @@ if (($requestPath === '/' || !$hasJsonLd) && $originUrl !== '') {
 $themeDir = dirname(__DIR__);
 $seo->enqueueCss($themeDir . '/assets/css/dropstore.css')
     ->enqueueJs($themeDir . '/assets/js/dropstore.js');
+$enableAnimations = !array_key_exists('enable_card_animations', $brand) || !empty($brand['enable_card_animations']);
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="<?= htmlspecialchars($themeMode, ENT_QUOTES, 'UTF-8') ?>">
+<html lang="pt-BR" data-theme="<?= htmlspecialchars($themeMode, ENT_QUOTES, 'UTF-8') ?>" data-animations="<?= $enableAnimations ? 'on' : 'off' ?>">
 <head>
     <?php if ($gtmId !== '' && str_starts_with($gtmId, 'GTM-')): ?>
     <script async src="https://www.googletagmanager.com/gtm.js?id=<?= htmlspecialchars($gtmId, ENT_QUOTES, 'UTF-8') ?>"></script>

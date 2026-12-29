@@ -114,10 +114,10 @@ if ($homeBlogPosts !== []):
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;">
             <?php foreach ($homeBlogPosts as $bp): ?>
-                <article style="background: var(--ds-surface, #fff); border: 1px solid var(--ds-border, rgba(15,23,42,0.12)); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+                <article class="ds-blog-card">
                     <?php if (!empty($bp['cover_image'])): ?>
-                        <a href="<?= $esc((string)$bp['url']) ?>">
-                            <img src="<?= $esc((string)$bp['cover_image']) ?>" alt="<?= $esc((string)$bp['title']) ?>" width="480" height="270" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                        <a href="<?= $esc((string)$bp['url']) ?>" class="ds-blog-media">
+                            <img src="<?= $esc((string)$bp['cover_image']) ?>" alt="<?= $esc((string)$bp['title']) ?>" width="480" height="270" loading="lazy" decoding="async">
                         </a>
                     <?php endif; ?>
                     <div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1;">

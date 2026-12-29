@@ -57,12 +57,13 @@ body.ds-body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemF
 .ds-section-more { color: var(--ds-accent); text-decoration: none; font-weight: 700; font-size: 14px; }
 
 .ds-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.ds-product-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.ds-product-card, .ds-blog-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .ds-card-media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; background: #0f172a; overflow: hidden; }
-.ds-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-blog-media { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; overflow: hidden; }
+.ds-card-media img, .ds-blog-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ds-card-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 13px; }
-.ds-badge-off { position: absolute; top: 10px; right: 10px; background: var(--ds-accent); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
-.ds-badge-origin { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.ds-badge-off { position: absolute; top: 10px; right: 10px; background: var(--ds-accent); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; z-index: 2; }
+.ds-badge-origin { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; z-index: 2; }
 .ds-card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .ds-card-title { margin: 0; font-size: 14.5px; line-height: 1.35; }
 .ds-card-title a { color: var(--ds-text); text-decoration: none; }
@@ -71,7 +72,61 @@ body.ds-body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemF
 .ds-price-now { font-size: 18px; font-weight: 800; color: var(--ds-accent); }
 .ds-card-btn { display: block; text-align: center; background: var(--ds-primary); color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; }
 
+/* Animações suaves nos cards de Produtos e Blog (ativadas por padrão, configuráveis no Store Customizer) */
+html[data-animations="on"] .ds-product-card,
+html[data-animations="on"] .ds-blog-card {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    will-change: transform;
+}
+html[data-animations="on"] .ds-product-card:hover,
+html[data-animations="on"] .ds-blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--ds-accent);
+    border-color: var(--ds-accent);
+}
+html[data-animations="on"] .ds-card-media img,
+html[data-animations="on"] .ds-blog-media img {
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-animations="on"] .ds-product-card:hover .ds-card-media img,
+html[data-animations="on"] .ds-blog-card:hover .ds-blog-media img {
+    transform: scale(1.06);
+}
+html[data-animations="on"] .ds-card-btn,
+html[data-animations="on"] .ds-hero-cta {
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+html[data-animations="on"] .ds-card-btn:hover,
+html[data-animations="on"] .ds-hero-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-animations="on"] .ds-product-card,
+    html[data-animations="on"] .ds-blog-card,
+    html[data-animations="on"] .ds-card-media img,
+    html[data-animations="on"] .ds-blog-media img,
+    html[data-animations="on"] .ds-card-btn,
+    html[data-animations="on"] .ds-hero-cta {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
 .ds-empty-state { background: var(--ds-surface); border: 1px dashed var(--ds-border); border-radius: 10px; padding: 32px; text-align: center; color: var(--ds-muted); }
+
+/* Drawer Mobile Hambúrguer (estilo rachidd_store) */
+.ds-drawer-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(4px); z-index: 998; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
+.ds-drawer-overlay.is-open { opacity: 1; visibility: visible; }
+.ds-mobile-drawer { position: fixed; top: 0; left: 0; width: min(320px, 86vw); height: 100vh; background: var(--ds-surface); color: var(--ds-text); z-index: 999; transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 12px 0 36px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; overflow-y: auto; }
+.ds-mobile-drawer.is-open { transform: translateX(0); }
+.ds-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: var(--ds-primary); color: #fff; }
+.ds-drawer-close { background: rgba(255,255,255,0.14); border: none; color: #fff; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.ds-drawer-section { padding: 14px 18px; border-bottom: 1px solid var(--ds-border); display: grid; gap: 6px; }
+.ds-drawer-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--ds-muted); margin-bottom: 4px; }
+.ds-drawer-link { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; text-decoration: none; color: var(--ds-text); font-size: 14px; font-weight: 600; }
+.ds-drawer-link:hover { background: rgba(148, 163, 184, 0.14); color: var(--ds-accent); }
 
 .ds-footer { background: var(--ds-primary); color: rgba(255,255,255,0.85); margin-top: 32px; }
 .ds-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; padding: 36px 16px; }
@@ -86,9 +141,8 @@ body.ds-body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemF
 .ds-footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding: 14px 0; font-size: 12px; color: rgba(255,255,255,0.7); }
 .ds-footer-bottom-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-@media (max-width: 768px) {
-    .ds-mobile-toggle { display: inline-block; }
+@media (max-width: 900px) {
+    .ds-mobile-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
+    .ds-action-link { display: none; }
     .ds-nav { display: none; }
-    .ds-nav.is-open { display: block; }
-    .ds-nav-inner { flex-direction: column; gap: 10px; }
 }

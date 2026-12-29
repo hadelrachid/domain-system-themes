@@ -100,7 +100,9 @@ $visibleI18nOpts = array_values(array_filter([
             <a href="<?= $esc($baseUrl) ?>/rastrear" class="ds-action-link">Rastrear</a>
             <a href="<?= $esc($baseUrl) ?>/minha-conta" class="ds-action-link">Conta</a>
             <a href="<?= $esc($baseUrl) ?>/carrinho" class="ds-cart-btn" aria-label="Carrinho de compras">🛒 Carrinho</a>
-            <button type="button" class="ds-mobile-toggle" id="dsMobileToggle" aria-expanded="false" aria-controls="dsNavBar" aria-label="Abrir menu">☰</button>
+            <button type="button" class="ds-mobile-toggle" id="dsMobileToggle" aria-expanded="false" aria-controls="dsMobileDrawer" aria-label="Abrir menu">
+                <span>☰</span><span>Menu</span>
+            </button>
         </div>
     </div>
 
@@ -108,6 +110,7 @@ $visibleI18nOpts = array_values(array_filter([
         <div class="ds-container ds-nav-inner">
             <a href="<?= $esc($baseUrl ?: '/') ?>" class="ds-nav-link">Início</a>
             <a href="<?= $esc($baseUrl) ?>/loja" class="ds-nav-link">Catálogo</a>
+            <a href="<?= $esc($baseUrl) ?>/blog" class="ds-nav-link">Blog</a>
             <?php foreach ($departments as $dept): ?>
                 <?php
                 $dName = (string)($dept['name'] ?? ($dept['label'] ?? ''));
@@ -144,6 +147,59 @@ $visibleI18nOpts = array_values(array_filter([
                 ?>
                 <a href="<?= $esc($resolvedHref) ?>" class="ds-nav-link"><?= $esc($lbl) ?></a>
             <?php endforeach; ?>
+            <a href="<?= $esc($baseUrl) ?>/sobre" class="ds-nav-link">Sobre</a>
+            <a href="<?= $esc($baseUrl) ?>/contato" class="ds-nav-link">Contato</a>
         </div>
     </nav>
 </header>
+
+<!-- Drawer Mobile Hambúrguer (estilo rachidd_store) -->
+<div id="dsDrawerOverlay" class="ds-drawer-overlay" aria-hidden="true"></div>
+<aside id="dsMobileDrawer" class="ds-mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menu principal">
+    <div class="ds-drawer-head">
+        <strong style="font-size: 16px;"><?= $esc($storeName) ?></strong>
+        <button type="button" id="dsCloseDrawer" class="ds-drawer-close" aria-label="Fechar menu">✕</button>
+    </div>
+
+    <div class="ds-drawer-section">
+        <span class="ds-drawer-label">Navegação</span>
+        <a href="<?= $esc($baseUrl ?: '/') ?>" class="ds-drawer-link">🏠 Início</a>
+        <a href="<?= $esc($baseUrl) ?>/loja" class="ds-drawer-link">🛍️ Catálogo Completo</a>
+        <a href="<?= $esc($baseUrl) ?>/blog" class="ds-drawer-link">✍️ Blog &amp; Guias</a>
+        <a href="<?= $esc($baseUrl) ?>/rastrear" class="ds-drawer-link">📦 Rastrear Pedido</a>
+        <a href="<?= $esc($baseUrl) ?>/minha-conta" class="ds-drawer-link">👤 Minha Conta</a>
+    </div>
+
+    <?php if (!empty($departments)): ?>
+        <div class="ds-drawer-section">
+            <span class="ds-drawer-label">Departamentos</span>
+            <?php foreach ($departments as $dept): ?>
+                <?php $dName = (string)($dept['name'] ?? ($dept['label'] ?? '')); if ($dName === '') continue; ?>
+                <a href="<?= $esc($baseUrl . '/loja?cat=' . rawurlencode($dName)) ?>" class="ds-drawer-link">🏷️ <?= $esc($dName) ?></a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($customLinks)): ?>
+        <div class="ds-drawer-section">
+            <span class="ds-drawer-label">Destaques</span>
+            <?php foreach ($customLinks as $lnk): ?>
+                <?php
+                $lbl = trim((string)($lnk['label'] ?? ''));
+                $href = $safeNavUrl((string)($lnk['url'] ?? ''));
+                if ($lbl === '' || $href === '') continue;
+                $resolvedHref = str_starts_with($href, '/') ? ($baseUrl . $href) : $href;
+                ?>
+                <a href="<?= $esc($resolvedHref) ?>" class="ds-drawer-link">✨ <?= $esc($lbl) ?></a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <div class="ds-drawer-section" style="border-bottom: none;">
+        <span class="ds-drawer-label">Institucional</span>
+        <a href="<?= $esc($baseUrl) ?>/sobre" class="ds-drawer-link">ℹ️ Sobre Nós</a>
+        <a href="<?= $esc($baseUrl) ?>/contato" class="ds-drawer-link">📞 Fale Conosco</a>
+        <a href="<?= $esc($baseUrl) ?>/privacidade" class="ds-drawer-link">🔒 Privacidade</a>
+        <a href="<?= $esc($baseUrl) ?>/termos" class="ds-drawer-link">📄 Termos de Uso</a>
+    </div>
+</aside>
