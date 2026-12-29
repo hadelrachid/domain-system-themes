@@ -20,6 +20,10 @@ $heroCtaUrl = trim((string)($brand['hero_cta_url'] ?? '/loja'));
 $resolvedCta = str_starts_with($heroCtaUrl, '/') ? ($baseUrl . $heroCtaUrl) : $heroCtaUrl;
 
 $cards = is_array($storefront['cards'] ?? null) ? $storefront['cards'] : [];
+$i18nHome = (isset($homeData['i18n']) && is_array($homeData['i18n'])) ? $homeData['i18n'] : [];
+$formatMoney = (isset($i18nHome['format_money']) && is_callable($i18nHome['format_money']))
+    ? $i18nHome['format_money']
+    : static fn (float $v): string => 'R$ ' . number_format($v, 2, ',', '.');
 ?>
 <section class="ds-hero">
     <div class="ds-container ds-hero-inner">
@@ -90,9 +94,9 @@ $cards = is_array($storefront['cards'] ?? null) ? $storefront['cards'] : [];
                             </h3>
                             <div class="ds-card-pricing">
                                 <?php if ($wasPrice !== null && $wasPrice > $price): ?>
-                                    <span class="ds-price-was">R$ <?= number_format($wasPrice, 2, ',', '.') ?></span>
+                                    <span class="ds-price-was"><?= $esc((string)$formatMoney($wasPrice)) ?></span>
                                 <?php endif; ?>
-                                <strong class="ds-price-now">R$ <?= number_format($price, 2, ',', '.') ?></strong>
+                                <strong class="ds-price-now"><?= $esc((string)$formatMoney($price)) ?></strong>
                             </div>
                             <div class="ds-card-actions">
                                 <a href="<?= $esc($url) ?>" class="ds-card-btn-details">🔍 Detalhes</a>
@@ -130,7 +134,7 @@ if ($homeBlogPosts !== []):
                         <?php if (!empty($bp['excerpt'])): ?>
                             <p style="margin: 0; font-size: 13.5px; opacity: 0.8;"><?= $esc(mb_substr((string)$bp['excerpt'], 0, 120)) ?></p>
                         <?php endif; ?>
-                        <a href="<?= $esc((string)$bp['url']) ?>" style="margin-top: auto; padding-top: 8px; color: var(--ds-primary, #059669); font-weight: 800; text-decoration: none; font-size: 13px;">Ler artigo →</a>
+                        <a href="<?= $esc((string)$bp['url']) ?>" style="margin-top: auto; padding-top: 8px; color: var(--ds-accent, #d97706); font-weight: 800; text-decoration: none; font-size: 13px;">Ler artigo →</a>
                     </div>
                 </article>
             <?php endforeach; ?>

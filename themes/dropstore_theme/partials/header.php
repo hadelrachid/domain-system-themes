@@ -12,19 +12,10 @@ $topBarText = trim((string)($brand['top_bar_text'] ?? '🚚 Envio Rastreado para
 $customLinks = is_array($brand['custom_header_links'] ?? null) ? $brand['custom_header_links'] : [];
 $currentQ = trim((string)($layoutData['current_q'] ?? ($_GET['q'] ?? '')));
 
-// Departamentos habilitados dinamicamente pelo DomainDrop (opcional / desacoplado)
-$departments = [];
-if (class_exists(\DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService::class)) {
-    try {
-        $root = defined('DOMAIN_SYSTEM_ROOT') ? DOMAIN_SYSTEM_ROOT : dirname(__DIR__, 5);
-        $visSvc = new \DomainSystem\Plugins\domain_drop\Services\Storefront\StorefrontDepartmentVisibilityService(
-            configFile: $root . '/config/plugins/domain_drop.json'
-        );
-        $departments = array_slice($visSvc->getVisibleDepartments(), 0, 7);
-    } catch (\Throwable $e) {
-        $departments = [];
-    }
-}
+// Departamentos habilitados dinamicamente via hook theme.layout.data (zero acoplamento direto)
+$departments = (isset($layoutData['visible_departments']) && is_array($layoutData['visible_departments']))
+    ? array_slice($layoutData['visible_departments'], 0, 7)
+    : [];
 ?>
 <?php
 $safeNavUrl = static function (string $u): string {
@@ -64,7 +55,7 @@ $visibleI18nOpts = array_values(array_filter([
                 <summary style="list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.28); font-size: 12px; font-weight: 700;">
                     <span>🌐 <?= $esc($activeCur . ' (' . $activeSym . ')') ?> ▾</span>
                 </summary>
-                <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.4); z-index: 9999; display: grid; gap: 4px;">
+                <div style="position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 6px; box-shadow: 0 12px 26px rgba(0,0,0,0.4); z-index: 100; display: grid; gap: 4px;">
                     <?php
                     foreach ($visibleI18nOpts as $opt):
                         $optUrl = $baseUrl . $switchUrl . '?locale=' . rawurlencode($opt['loc']) . '&currency=' . rawurlencode($opt['cur']) . '&redirect=' . rawurlencode($currentReqUri);
@@ -110,7 +101,6 @@ $visibleI18nOpts = array_values(array_filter([
         <div class="ds-container ds-nav-inner">
             <a href="<?= $esc($baseUrl ?: '/') ?>" class="ds-nav-link">Início</a>
             <a href="<?= $esc($baseUrl) ?>/loja" class="ds-nav-link">Catálogo</a>
-            <a href="<?= $esc($baseUrl) ?>/blog" class="ds-nav-link">Blog</a>
             <?php foreach ($departments as $dept): ?>
                 <?php
                 $dName = (string)($dept['name'] ?? ($dept['label'] ?? ''));
@@ -165,7 +155,15 @@ $visibleI18nOpts = array_values(array_filter([
         <span class="ds-drawer-label">Navegação</span>
         <a href="<?= $esc($baseUrl ?: '/') ?>" class="ds-drawer-link">🏠 Início</a>
         <a href="<?= $esc($baseUrl) ?>/loja" class="ds-drawer-link">🛍️ Catálogo Completo</a>
-        <a href="<?= $esc($baseUrl) ?>/blog" class="ds-drawer-link">✍️ Blog &amp; Guias</a>
+        <?php foreach ($navExtensions as $navExt): ?>
+            <?php
+            if (!is_array($navExt) || empty($navExt['label']) || empty($navExt['url'])) continue;
+            $extHref = $safeNavUrl((string)$navExt['url']);
+            if ($extHref === '') continue;
+            $extIcon = !empty($navExt['icon']) ? ((string)$navExt['icon'] . ' ') : '🔗 ';
+            ?>
+            <a href="<?= $esc($extHref) ?>" class="ds-drawer-link"><?= $esc($extIcon . (string)$navExt['label']) ?></a>
+        <?php endforeach; ?>
         <a href="<?= $esc($baseUrl) ?>/rastrear" class="ds-drawer-link">📦 Rastrear Pedido</a>
         <a href="<?= $esc($baseUrl) ?>/minha-conta" class="ds-drawer-link">👤 Minha Conta</a>
     </div>

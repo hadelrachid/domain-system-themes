@@ -1,9 +1,10 @@
 {
     "name": "dropstore_theme",
     "title": "DropStore White-Label — Tema Genérico E-commerce & Dropshipping",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "author": "Rachid",
     "flex_builder": true,
     "settings_url": "/admin/store-customizer",
+    "settings_plugin": "store_customizer",
     "description": "Tema White-Label de alta performance (PageSpeed 100 / 0 CLS) 100% configurável pelo plugin Store Customizer e integrado ao DomainDrop. Suporta Modo Claro/Escuro, logo, menus, hero, WhatsApp e redes sociais sem editar código."
 }

@@ -55,28 +55,28 @@ $contactFlashError = isset($contactFlashError) && is_string($contactFlashError) 
                 <?php endif; ?>
             </div>
 
-            <form action="<?= $esc($baseUrl) ?>/contato" method="POST" style="padding: 22px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; display: grid; gap: 12px;">
+            <form action="<?= $esc($baseUrl) ?>/contato" method="POST" style="position: relative; padding: 22px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; display: grid; gap: 12px;">
                 <input type="hidden" name="csrf_token" value="<?= $esc($csrfToken) ?>">
-                <div style="position: absolute; left: -9999px; opacity: 0;" aria-hidden="true">
+                <div style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);" aria-hidden="true">
                     <label for="dsContactWebsite">Website</label>
                     <input type="text" id="dsContactWebsite" name="website" tabindex="-1" autocomplete="off">
                 </div>
                 <strong style="font-size: 16px;">Enviar Mensagem</strong>
                 <div>
                     <label for="dsContactName" style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Seu Nome *</label>
-                    <input type="text" id="dsContactName" name="name" required style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: transparent; color: inherit; box-sizing: border-box;">
+                    <input type="text" id="dsContactName" name="name" required style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: var(--ds-bg); color: var(--ds-text); box-sizing: border-box;">
                 </div>
                 <div>
                     <label for="dsContactEmail" style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Seu E-mail *</label>
-                    <input type="email" id="dsContactEmail" name="email" required style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: transparent; color: inherit; box-sizing: border-box;">
+                    <input type="email" id="dsContactEmail" name="email" required style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: var(--ds-bg); color: var(--ds-text); box-sizing: border-box;">
                 </div>
                 <div>
                     <label for="dsContactSubject" style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Assunto</label>
-                    <input type="text" id="dsContactSubject" name="subject" placeholder="Ex: Dúvida sobre pedido ou produto" style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: transparent; color: inherit; box-sizing: border-box;">
+                    <input type="text" id="dsContactSubject" name="subject" placeholder="Ex: Dúvida sobre pedido ou produto" style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: var(--ds-bg); color: var(--ds-text); box-sizing: border-box;">
                 </div>
                 <div>
                     <label for="dsContactMsg" style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Mensagem *</label>
-                    <textarea id="dsContactMsg" name="message" rows="4" required minlength="10" style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: transparent; color: inherit; box-sizing: border-box;"></textarea>
+                    <textarea id="dsContactMsg" name="message" rows="4" required minlength="10" style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ds-border); background: var(--ds-bg); color: var(--ds-text); box-sizing: border-box;"></textarea>
                 </div>
                 <button type="submit" class="ds-card-btn" style="border: none; cursor: pointer;">Enviar Mensagem →</button>
             </form>

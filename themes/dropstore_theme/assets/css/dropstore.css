@@ -114,11 +114,30 @@ html[data-animations="on"] .ds-hero-cta:hover {
     html[data-animations="on"] .ds-card-media img,
     html[data-animations="on"] .ds-blog-media img,
     html[data-animations="on"] .ds-card-btn,
+    html[data-animations="on"] .ds-card-btn-buy,
+    html[data-animations="on"] .ds-social-btn,
     html[data-animations="on"] .ds-hero-cta {
         transition: none !important;
         transform: none !important;
     }
 }
+
+html[data-theme="dark"] .ds-search-btn,
+html[data-theme="dark"] .ds-card-btn {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Tipografia rica para páginas institucionais (Sobre, Privacidade, Termos, Contato) */
+.ds-prose h2, .ds-prose h3, .ds-prose h4 { color: var(--ds-text); margin: 20px 0 8px; line-height: 1.3; }
+.ds-prose p { margin: 0 0 12px; }
+.ds-prose ul, .ds-prose ol { margin: 8px 0 14px; padding-left: 22px; }
+.ds-prose li { margin-bottom: 5px; }
+.ds-prose a, .ds-catalog-section a:not([class]) { color: var(--ds-accent); text-decoration: underline; }
+.ds-prose blockquote { border-left: 3px solid var(--ds-accent); margin: 14px 0; padding: 8px 14px; background: rgba(148, 163, 184, 0.1); border-radius: 0 8px 8px 0; }
+.ds-prose code { background: rgba(148, 163, 184, 0.16); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: var(--ds-text); }
+.ds-prose hr { border: none; border-top: 1px solid var(--ds-border); margin: 18px 0; }
+.ds-prose table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 14px 0; }
+.ds-prose th, .ds-prose td { border: 1px solid var(--ds-border); padding: 8px 10px; text-align: left; }
 
 .ds-empty-state { background: var(--ds-surface); border: 1px dashed var(--ds-border); border-radius: 10px; padding: 32px; text-align: center; color: var(--ds-muted); }
 
