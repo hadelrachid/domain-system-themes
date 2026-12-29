@@ -11,6 +11,9 @@ $brand = (isset($layoutData['brand']) && is_array($layoutData['brand'])) ? $layo
 $storeName = trim((string)($brand['store_name'] ?? 'Minha Loja Oficial')) ?: 'Minha Loja Oficial';
 $tagline = trim((string)($brand['tagline'] ?? 'Curadoria Exclusiva & Envio Rastreado'));
 $aboutContent = trim((string)($brand['about_page_content_resolved'] ?? ($brand['footer_about'] ?? 'Loja online com curadoria dedicada, checkout seguro e suporte humano.')));
+$aboutHtml = isset($brand['about_page_html']) && is_string($brand['about_page_html']) && trim($brand['about_page_html']) !== ''
+    ? $brand['about_page_html']
+    : nl2br($esc($aboutContent));
 $email = trim((string)($brand['support_email'] ?? ''));
 $whatsappUrl = trim((string)($brand['whatsapp_url'] ?? ''));
 $businessHours = trim((string)($brand['business_hours'] ?? ''));
@@ -23,8 +26,8 @@ $legalNotice = trim((string)($brand['footer_legal_notice'] ?? ''));
             <p style="font-size: 16px; color: var(--ds-accent); font-weight: 700; margin-top: 0;"><?= $esc($tagline) ?></p>
         <?php endif; ?>
 
-        <div style="font-size: 15.5px; line-height: 1.75; color: var(--ds-muted); margin-top: 18px;">
-            <?= nl2br($esc($aboutContent)) ?>
+        <div class="ds-prose" style="font-size: 15.5px; line-height: 1.75; color: var(--ds-muted); margin-top: 18px;">
+            <?= $aboutHtml ?>
         </div>
 
         <div style="margin-top: 26px; padding: 20px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; display: grid; gap: 8px;">

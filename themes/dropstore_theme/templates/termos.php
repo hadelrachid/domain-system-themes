@@ -9,6 +9,9 @@ $esc = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
 $brand = (isset($layoutData['brand']) && is_array($layoutData['brand'])) ? $layoutData['brand'] : [];
 $storeName = trim((string)($brand['store_name'] ?? 'Minha Loja Oficial')) ?: 'Minha Loja Oficial';
 $content = trim((string)($brand['terms_page_content_resolved'] ?? ''));
+$contentHtml = isset($brand['terms_page_html']) && is_string($brand['terms_page_html']) && trim($brand['terms_page_html']) !== ''
+    ? $brand['terms_page_html']
+    : nl2br($esc($content));
 ?>
 <section class="ds-catalog-section">
     <div class="ds-container" style="max-width: 820px;">
@@ -17,8 +20,8 @@ $content = trim((string)($brand['terms_page_content_resolved'] ?? ''));
             <?= $esc($storeName) ?> • Transparência e Direitos do Consumidor (CDC)
         </p>
 
-        <div style="margin-top: 22px; padding: 24px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; font-size: 15px; line-height: 1.75; color: var(--ds-muted);">
-            <?= nl2br($esc($content)) ?>
+        <div class="ds-prose" style="margin-top: 22px; padding: 24px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; font-size: 15px; line-height: 1.75; color: var(--ds-muted);">
+            <?= $contentHtml ?>
         </div>
     </div>
 </section>

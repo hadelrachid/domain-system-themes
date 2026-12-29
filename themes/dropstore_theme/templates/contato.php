@@ -10,6 +10,9 @@ $baseUrl = defined('BASE_URL') ? rtrim((string)BASE_URL, '/') : '';
 $brand = (isset($layoutData['brand']) && is_array($layoutData['brand'])) ? $layoutData['brand'] : [];
 $storeName = trim((string)($brand['store_name'] ?? 'Minha Loja Oficial')) ?: 'Minha Loja Oficial';
 $intro = trim((string)($brand['contact_page_intro_resolved'] ?? ''));
+$introHtml = isset($brand['contact_page_html']) && is_string($brand['contact_page_html']) && trim($brand['contact_page_html']) !== ''
+    ? $brand['contact_page_html']
+    : ('<p>' . $esc($intro) . '</p>');
 $email = trim((string)($brand['support_email'] ?? ''));
 $whatsappUrl = trim((string)($brand['whatsapp_url'] ?? ''));
 $businessHours = trim((string)($brand['business_hours'] ?? 'Segunda a Sexta, das 09h às 18h'));
@@ -20,9 +23,9 @@ $contactFlashError = isset($contactFlashError) && is_string($contactFlashError) 
 <section class="ds-catalog-section">
     <div class="ds-container" style="max-width: 900px;">
         <h1 class="ds-section-title" style="margin-bottom: 8px;">Fale Conosco</h1>
-        <p style="font-size: 15.5px; color: var(--ds-muted); margin-top: 0; line-height: 1.65;">
-            <?= $esc($intro) ?>
-        </p>
+        <div class="ds-prose" style="font-size: 15.5px; color: var(--ds-muted); margin-top: 0; line-height: 1.65;">
+            <?= $introHtml ?>
+        </div>
 
         <?php if (!empty($contactFlashSuccess)): ?>
             <div style="margin: 16px 0; padding: 14px 16px; border-radius: 10px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #10b981; font-weight: 600;">
