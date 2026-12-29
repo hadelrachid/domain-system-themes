@@ -44,3 +44,15 @@ jobs:
           cp -f /tmp/marketplace.json marketplace.json
           git add marketplace.json
           git diff --cached --quiet || (git commit -m "chore(release): update marketplace.json [skip ci]" && git push origin main)
+
+      - name: Manter Apenas as 4 Releases Mais Recentes
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          KEEP=4
+          TAGS=$(gh release list --limit 200 --json tagName,isDraft --jq "[.[] | select(.isDraft == false) | .tagName] | .[$KEEP:] | .[]")
+          for tag in $TAGS; do
+            echo "Removendo release e tag antigas: $tag"
+            gh release delete "$tag" --yes --cleanup-tag || true
+          done
