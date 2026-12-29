@@ -1,16 +1,16 @@
 {
-    "updated_at": "2026-12-29T00:52:11+00:00",
+    "updated_at": "2026-12-29T00:55:04+00:00",
     "repository": "https://github.com/hadelrachid/domain-system-themes",
     "themes": {
         "dropstore_theme": {
             "name": "dropstore_theme",
             "title": "DropStore White-Label — Tema Genérico E-commerce & Dropshipping",
-            "version": "1.2.1",
+            "version": "1.2.2",
             "author": "Rachid",
             "description": "Tema White-Label de alta performance (PageSpeed 100 / 0 CLS) 100% configurável pelo plugin Store Customizer e integrado ao DomainDrop. Suporta Modo Claro/Escuro, logo, menus, hero, WhatsApp e redes sociais sem editar código.",
             "download_url": "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/dropstore_theme.zip",
-            "sha256": "4fd48d740573aab8ab18021bf4d526ec1d86d89b161556207ba5dfc769591685",
-            "size_bytes": 20816
+            "sha256": "32f9641b46df183fd2e8f0a45c3178085edd2c00d10b861b40029de201bd083e",
+            "size_bytes": 20975
         },
         "rachidd_store": {
             "name": "rachidd_store",
@@ -19,7 +19,7 @@
             "author": "Rachid",
             "description": "Tema Oficial RachidD.com com curadoria especializada, parceiros logisticos Brasil e Global, Desejos do Dia, Busca Global e vitrine de alta conversao.",
             "download_url": "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/rachidd_store.zip",
-            "sha256": "b5749a67b6715fc6b3b689e2d66f36b6b6ca740f8e8715399272e5ec7e7edc80",
+            "sha256": "ca1c462fd81c6f8cfbb89a9c0eabd57d9e00a405b0e1eaa944d2130996fce4c4",
             "size_bytes": 2248595
         }
     }
