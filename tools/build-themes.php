@@ -98,15 +98,18 @@ foreach ($entries as $entry) {
     file_put_contents($distDir . '/' . $entry . '.sha256', $sha256);
     $sizeBytes = filesize($zipPath);
 
+    $releaseTag = trim((string)(getenv('GITHUB_REF_NAME') ?: ''));
+    $downloadBase = ($releaseTag !== '' && preg_match('/^v[0-9]+\.[0-9]+\.[0-9]+/i', $releaseTag))
+        ? "https://github.com/hadelrachid/domain-system-themes/releases/download/{$releaseTag}"
+        : "https://github.com/hadelrachid/domain-system-themes/releases/latest/download";
+
     $themeEntry = [
         'name' => $name,
         'title' => $title,
         'version' => $version,
         'author' => $author,
         'description' => $description,
-        'download_url' => !empty($meta['repository'])
-            ? rtrim((string)$meta['repository'], '/') . "/releases/latest/download/{$zipName}"
-            : "https://github.com/hadelrachid/domain-system-themes/releases/latest/download/{$zipName}",
+        'download_url' => "{$downloadBase}/{$zipName}",
         'sha256' => $sha256,
         'size_bytes' => $sizeBytes,
     ];
